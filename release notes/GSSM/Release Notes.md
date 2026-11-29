@@ -1,6 +1,20 @@
 # GSSM Release Notes
 ## v5.x Series
 
+## v5.1.4
+
+**The per-chip voltage and work charts now show which chips are high and which are low.**
+
+> **No operator action required on upgrade.**
+
+### Improvements
+
+- **Miner detail: per-chip voltage and work read by side.** On devices that report voltage and work for each chip, the Voltage · Per-Chip and Work · Per-Chip charts used the same colours for chips above the average and chips below it. Both now run from blue (below the average) through a neutral grey (at the average) to red (above it), so you can see at a glance which chips are doing more or less than their share. A device whose chips are all close to the average stays grey. On the work chart this changes one meaning: a chip doing much less work than the others is now blue, where it used to be red.
+
+- **Per-chip charts: the figures sit under the chart.** The Min, Avg and Max line under the per-chip temperature, voltage and work charts was centred on the whole card, so on a device with only a few chips it sat well away from the chart. It is now centred under the chart itself. The average on the colour scale is also labelled where it falls between the minimum and the maximum, not always in the middle.
+
+---
+
 ## v5.1.3
 
 **See what a node offers the outside world, on its detail page.**
