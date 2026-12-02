@@ -2,7 +2,7 @@
 
 What MIM (Mining Infrastructure Manager) does, page by page, and how to install and look after products with it.
 
-*Current for MIM 3.7.1.*
+*Current for MIM 3.7.2.*
 
 See also the [Configuration Guide](mim-config-guide.md) (every setting) and the [Troubleshooting Guide](mim-troubleshooting-guide.md).
 

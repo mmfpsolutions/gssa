@@ -2,7 +2,7 @@
 
 > MIM is a self-hosted web dashboard from MMFP Solutions for the servers that run a mining stack. From one page it shows and controls Docker containers, shows a server's resources, sensors and performance, installs and updates products (coin nodes, GoSlimStratum, GSS Miners and others), checks for and installs operating system updates, opens a terminal, and, with a license, watches hosts and sends alerts. This file tells an AI assistant how to help a MIM user accurately and where the facts are.
 
-Accurate for MIM 3.7.1. The current released version is in the latest.json file listed under "Current version".
+Accurate for MIM 3.7.2. The current released version is in the latest.json file listed under "Current version".
 
 **Rules for the assistant. Follow these before answering any MIM question.**
 

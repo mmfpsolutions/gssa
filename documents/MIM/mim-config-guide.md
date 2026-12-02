@@ -2,7 +2,7 @@
 
 Reference for every setting in MIM (Mining Infrastructure Manager): the servers it manages, its global settings, Host Monitoring and notifications.
 
-*Current for MIM 3.7.1.*
+*Current for MIM 3.7.2.*
 
 See also the [User Guide](mim-user-guide.md) (what each page does, installing products) and the [Troubleshooting Guide](mim-troubleshooting-guide.md).
 

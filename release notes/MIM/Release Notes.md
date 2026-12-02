@@ -1,6 +1,15 @@
 # MIM Release Notes
 ## v3.x Series
 
+## v3.7.2
+
+A small update.
+
+- **Bitcoin Cash II has its official logo.** The Bitcoin Cash II Node now shows the coin's official
+  logo in MIM.
+
+Nothing else changes, and there is nothing to do after updating.
+
 ## v3.7.1
 
 **MIM now tells you when a server's compose file is broken, and keeps disabled products in step

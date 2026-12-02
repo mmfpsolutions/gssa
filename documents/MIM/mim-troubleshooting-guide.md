@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Many of them are not faults: they are a setting, a design choice, or something fixed in a later release.
 
-*Current for MIM 3.7.1.*
+*Current for MIM 3.7.2.*
 
 See also the [User Guide](mim-user-guide.md) and the [Configuration Guide](mim-config-guide.md).
 
