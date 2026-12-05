@@ -161,7 +161,7 @@ GSS Miners is a monitoring dashboard for mining devices (Bitaxe, NerdQAxe, Avalo
 | Document                                                                                                                                               | Description                                                                    |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | [Config Guide](https://github.com/mmfpsolutions/gssa/blob/main/documents/GSS%20Miners/gssm-config-guide.md)                                           | Miners, pools, nodes, the Coin Map, thresholds, Historicals, every setting     |
-| [Miner Control Guide](https://github.com/mmfpsolutions/gssa/blob/main/documents/GSS%20Miners/gssm-miner-control-guide.md)                             | Restart, settings, Standby and Wake, Schedules, Triggers, Auto Fan Control     |
+| [Miner Control Guide](https://github.com/mmfpsolutions/gssa/blob/main/documents/GSS%20Miners/gssm-miner-control-guide.md)                             | Restart, settings, Standby and Wake, Schedules, Triggers, Auto Fan Control, Target Temperature     |
 | [Notifications Guide](https://github.com/mmfpsolutions/gssa/blob/main/documents/GSS%20Miners/gssm-notifications-guide.md)                             | Email, Telegram, webhook alerts, the background checks, every event            |
 | [Troubleshooting Guide](https://github.com/mmfpsolutions/gssa/blob/main/documents/GSS%20Miners/gssm-troubleshooting-guide.md)                         | Symptoms and what they mean                                                    |
 

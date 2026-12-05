@@ -2,9 +2,9 @@
 
 Complete reference for the `config.json` configuration file used by GSS Miners.
 
-*Current for GSS Miners 5.1.0.*
+*Current for GSS Miners 5.2.0.*
 
-See also the [Miner Control Guide](gssm-miner-control-guide.md) (Standby, Schedules, Triggers, Auto Fan Control), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
+See also the [Miner Control Guide](gssm-miner-control-guide.md) (Standby, Schedules, Triggers, Auto Fan Control, Target Temperature), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 
 ---
 
@@ -83,7 +83,7 @@ A complete example is in [config.example.json](../examples/GSS%20Miners/config.e
 | `title` | `"GSS Miners"` | Title shown in the browser tab and the header. |
 | `cookieMaxAge` | `3600` | How long a sign-in lasts, in seconds. Not shown on the Configuration page: edit the file. |
 | `disableAuthentication` | `true` on a new install | When `true`, the dashboard has no sign-in. Signing in needs the dashboard to be served over HTTPS, because the browser only does its part of the sign-in on a secure connection. On plain HTTP, leave this `true` and keep GSSM on a network you trust. |
-| `disableSettings` | `false` | When `true`, nothing can be changed on a miner from the web UI: no restart, no device settings, no Standby or Wake, no fan control, and schedules and triggers cannot be edited. Ones that are already set up keep running. |
+| `disableSettings` | `false` | When `true`, nothing can be changed on a miner from the web UI: no restart, no device settings, no Standby or Wake, no fan control, no target temperature, and schedules and triggers cannot be edited. Ones that are already set up keep running. |
 | `disableConfigurations` | `false` | When `true`, the configuration pages are read-only. |
 | `animatedBackground` | `"nonce-hunt"` | The moving background behind the dashboard: `none`, `hash-drift`, `node-mesh`, `share-pulse` or `nonce-hunt`. Applies on the next page load. |
 | `goslimstratumPoolsEnabled` | `false` | Turns GoSlimStratum pool monitoring on. Adding a pool from the web UI turns it on for you. |
@@ -118,8 +118,9 @@ The `miners` array lists each mining device. GSSM talks to each device directly,
 | `port` | Yes | The device's API port. See the table below. |
 | `addressType` | Yes | `"http"` or `"tcp"`. See the table below. |
 | `deviceType` | Yes | The firmware family. See the table below. |
-| `disabled` | No | `true` pauses the miner: GSSM stops checking it and sends no alerts for it, and its schedule, triggers and auto fan control stop. The entry is kept. Set from the miner's card or its edit form. |
-| `fanControl`, `schedule`, `triggers` | No | Written by GSSM when you use Auto Fan Control, Schedules or Triggers. See the [Miner Control Guide](gssm-miner-control-guide.md). |
+| `disabled` | No | `true` pauses the miner: GSSM stops checking it and sends no alerts for it, and its schedule, triggers, auto fan control and target temperature stop. The entry is kept. Set from the miner's card or its edit form. |
+| `fanControl`, `targetTemp`, `schedule`, `triggers` | No | Written by GSSM when you use Auto Fan Control, Target Temperature, Schedules or Triggers. See the [Miner Control Guide](gssm-miner-control-guide.md). |
+| `devicePassword` | No | The miner's own web password, for an Avalon Nano3s on Canaan's newer firmware (v5.2.0+). Set on the miner's Settings page, under Device Access. Stored encrypted (see [Secrets](#secrets)). |
 
 ### Device Types
 
@@ -144,7 +145,7 @@ What GSSM can do on each family:
 | `cgminer` | Yes | No | No | No | No | Yes (alert only) |
 | `whatsminer` | Yes | No | No | No | No | Yes (alert only) |
 
-Standby, Schedules, Triggers and Auto Fan Control need a Pro or Enterprise license. The [Miner Control Guide](gssm-miner-control-guide.md) covers them.
+Standby, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. The [Miner Control Guide](gssm-miner-control-guide.md) covers them.
 
 ### No model to set (v4.0.0+)
 
@@ -580,7 +581,7 @@ When on, GSSM adds up each miner's real power draw at every background check and
 
 *v1.1.0+.*
 
-Passwords and keys in `config.json` are encrypted on disk: each node's `rpcAuth`, each litecoinpool `apiKey` and the Historicals database `password`. In the web UI they are shown masked.
+Passwords and keys in `config.json` are encrypted on disk: each node's `rpcAuth`, each litecoinpool `apiKey`, a miner's `devicePassword` and the Historicals database `password`. In the web UI they are shown masked.
 
 You can still type a plain value into the file by hand. GSSM encrypts it the next time it starts.
 
@@ -613,7 +614,7 @@ The MMFP installer's compose file sets `TZ=America/New_York`. Change it if that 
 
 ## Licensing
 
-GSSM monitors miners, pools and nodes on every license. Notifications, Historicals, Standby and Wake, Schedules, Triggers and Auto Fan Control need a Pro or Enterprise license. Tiers and prices: https://www.mmfpsolutions.io/pricing.html
+GSSM monitors miners, pools and nodes on every license. Notifications, Historicals, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. Tiers and prices: https://www.mmfpsolutions.io/pricing.html
 
 A license key is pasted into the **License** page (opened from the Version page, which is linked in the footer). Restart GSSM after installing one.
 

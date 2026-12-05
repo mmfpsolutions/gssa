@@ -1,8 +1,8 @@
 # GSS Miners (GSSM) Miner Control Guide
 
-How GSSM changes what a miner is doing: restart, device settings, Standby and Wake, Schedules, Triggers and Auto Fan Control.
+How GSSM changes what a miner is doing: restart, device settings, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature.
 
-*Current for GSS Miners 5.1.0.*
+*Current for GSS Miners 5.2.0.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 
@@ -19,13 +19,14 @@ GSSM mostly watches. These are the things it can do to a miner, and only when yo
 | Standby / Wake | Idles a miner now, and wakes it | Pro or Enterprise |
 | Schedules | Holds a miner in a chosen state by time of day | Pro or Enterprise |
 | Triggers | Acts when something happens: idle a hot miner, alert on a stopped fan, restart weekly | Pro or Enterprise |
-| Auto Fan Control | Runs an Avalon Nano3s's fan to a target temperature | Pro or Enterprise |
+| Auto Fan Control | Runs an Avalon Nano3s's fan to a target temperature (factory firmware) | Pro or Enterprise |
+| Target Temperature | Sets the temperature an Avalon Nano3s holds by itself (Canaan's newer firmware) | Pro or Enterprise |
 
 These rules apply to all of them:
 
 - **Each device only offers what its firmware can do.** A control that a device cannot support does not appear, or appears greyed out with the reason. The table in the Configuration Guide ("Device Types") lists what each family supports.
-- **Control a miner from one GSSM install.** Two installs that both schedule, trigger or fan-control the same miner will fight over it. Any number of installs can monitor it.
-- **`disableSettings: true` in `config.json` blocks every change made from the web UI:** restart, device settings, Standby and Wake, fan control, and editing schedules and triggers. A schedule, trigger or Auto Fan Control that is already set up keeps running.
+- **Control a miner from one GSSM install.** Two installs that both schedule, trigger, fan-control or set a target temperature on the same miner will fight over it. Any number of installs can monitor it.
+- **`disableSettings: true` in `config.json` blocks every change made from the web UI:** restart, device settings, Standby and Wake, fan control, the target temperature, and editing schedules and triggers. A schedule, trigger, Auto Fan Control or Target Temperature that is already set up keeps running.
 - **A disabled miner is never acted on.**
 
 Schedules and triggers are saved inside each miner's entry in `config.json`. You set them up in the web UI; the JSON is shown below so the file can be read, not so it can be written by hand.
@@ -45,7 +46,7 @@ Miners that can be restarted have a restart button (↻) on their card and in th
 A miner's **Settings** page (the **Settings** link on its **Details** page) shows the settings its firmware exposes and writes changes to the device. What is there depends on the device:
 
 - **Bitaxe and NerdQAxe:** device, network, pool and tuning settings.
-- **Avalon Q and Avalon Nano3s:** work mode; on a Nano3s also the LED and the fan.
+- **Avalon Q and Avalon Nano3s:** work mode; on a Nano3s also the LED and the fan. A Nano3s on Canaan's newer firmware has a target temperature in place of the fan, and a Device Access section (below).
 - **ElphaPex DG-Home1:** work mode (**Sleep**, **Low**, **Normal**, **Overclock**).
 - **NerdMiner:** its own settings.
 - **Antminer / CGMiner and Whatsminer:** no settings page.
@@ -54,6 +55,21 @@ Good to know:
 
 - **Pool settings on a Bitaxe with AxeOS 2.15 or newer** are saved correctly from GSSM v3.1.1. Before that, GSSM said "Settings saved" and the pool did not change.
 - **Overclock** on an ElphaPex raises hashrate and power draw; **Sleep** stops mining.
+
+### Device Access (Avalon Nano3s on Canaan's newer firmware)
+
+*v5.2.0+.*
+
+On Canaan's newer Nano3s firmware, GSSM signs in to the miner to change anything: work mode, LED, restart and the target temperature. Monitoring needs no sign-in.
+
+- **GSSM uses the miner's factory password until you save another one.** If you changed the miner's web password, enter it in the **Device Access** section of the miner's Settings page.
+- **The password is checked when you save it.** GSSM signs in to the miner once. A password the miner refuses is not saved, and the one already saved is kept. If the miner cannot be reached, the password is saved unchecked and the message says so.
+- **It is stored encrypted** in `config.json` and never shown again. Leave the field blank to keep the saved one. To go back to the factory password, type it in.
+- **After a refused password GSSM stops trying** until you save a new one, so it cannot lock you out of the miner's own web page. The Settings page and the Target Temperature section tell you the password was refused.
+- **Changes go to the miner over HTTPS on port 8443.** Readings still come from port 4028. If a firewall sits between GSSM and the miner, open both.
+- **A work mode change is refused while the miner is calibrating** the mode it is in. Try again when it has finished.
+
+A Nano3s on the factory firmware needs none of this and works as it always has.
 
 ---
 
@@ -317,7 +333,7 @@ Turn on **Trigger Fired** under Notifications → Events → Miner Events. You g
 
 ## Auto Fan Control
 
-*For the Avalon Nano3s. On the miner's Settings page, in the Fan Control section.*
+*For the Avalon Nano3s on the factory firmware. On the miner's Settings page, in the Fan Control section. A Nano3s on Canaan's newer firmware has [Target Temperature](#target-temperature) instead.*
 
 The Fan Control section sets the Nano3s's fan three ways: the device's own automatic mode, a fixed speed, or **GSSM Auto Fan Control**, where GSSM adjusts the fan to hold a temperature you choose.
 
@@ -348,6 +364,38 @@ What to expect:
 - **If GSSM is killed suddenly** (a crash or a power cut, not a normal stop), it cannot hand the fan back. The fan holds its last speed, never below 30%, until GSSM starts again. Do not rely on Auto Fan Control on a machine that crashes often.
 - **Docker:** give the GSSM container a `stop_grace_period` of 30 seconds or more, so a container stop has time to finish. The MMFP installer sets 120 seconds.
 
+## Target Temperature
+
+*For an Avalon Nano3s on Canaan's newer firmware (v5.2.0+). On the miner's Settings page, in the Target Temperature section.*
+
+Canaan's newer Nano3s firmware has no fan speed setting. Its own fan control holds a temperature, and **GSSM Target Temperature** tells it which one. GSSM reads the firmware from the miner, so a Nano3s shows either the Fan Control section or this one, never both. Auto Fan Control (above) does not run on this firmware.
+
+| Setting | Range | Description |
+|---|:-:|---|
+| Target Temperature | 50 to 90 °C | The average chip temperature the miner holds. One value for every work mode. |
+
+In `config.json` it is saved in the miner's entry:
+
+```json
+"targetTemp": {
+    "enabled": true,
+    "targetTemp": 82
+}
+```
+
+What to expect:
+
+- **Saving applies at once.** The Live Status box then shows what the miner is holding and the work mode's own target.
+- **A work mode never runs hotter than its own target:** 80 °C in Low, 85 °C in Medium, 90 °C in High. A higher target of yours is held back to it. Save 86 and the miner holds 80 in Low, 85 in Medium and 86 in High.
+- **GSSM sets the target again when the miner drops it.** The miner goes back to its own target when it restarts, and can change it when the work mode changes. GSSM checks on every miner check (`miner_check_interval_seconds` in the [Notifications Guide](gssm-notifications-guide.md), 60 seconds by default) and sets your target again when the miner is holding something else. It sends nothing when the miner already holds the right value.
+- **While the miner calibrates a work mode, GSSM waits.** The first time a work mode runs, the miner calibrates it and takes no target until it has finished. The section says so, and GSSM sets the target afterwards.
+- **Turning it off returns the miner to its work mode's own target.**
+- **Stopping GSSM or disabling the miner sends nothing.** The miner keeps the last target until it restarts. Nothing is at risk while GSSM is away: the miner's own fan control is doing the work, and it never runs hotter than the work mode's own target.
+- **It needs the miner's password** when you have changed it. See [Device Access](#device-access-avalon-nano3s-on-canaans-newer-firmware).
+- **A miner excluded from notifications is not checked,** so its target is not set again after a restart. See Exclusions in the [Notifications Guide](gssm-notifications-guide.md).
+- **Schedules and triggers work as before.** A schedule can still change the work mode, and GSSM sets the target for the new mode afterwards. A temperature trigger watches the same readings as on any miner.
+- **A section named "Fan" with no settings** means that firmware build runs the fan by itself and has no target temperature setting. There is nothing for GSSM to set.
+
 ---
 
 ## What You See on the Dashboard
@@ -358,7 +406,7 @@ Small badges beside a miner's coin icon show which of these are driving it (v3.0
 |---|---|
 | Purple clock | A schedule is holding this miner to a state by time of day. |
 | Amber bolt | At least one trigger rule is armed. |
-| Blue snowflake | Auto Fan Control is running. |
+| Blue snowflake | Auto Fan Control or Target Temperature is running. |
 | **Standby** | The miner is idled on purpose. |
 | **Held** | A protective trigger idled the miner and is holding it. The other badges are hidden while this shows. |
 

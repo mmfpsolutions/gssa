@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Many of them are not faults: they are a setting, a device that cannot report something, or a figure that means something other than it seems.
 
-*Current for GSS Miners 5.1.0.*
+*Current for GSS Miners 5.2.0.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Miner Control Guide](gssm-miner-control-guide.md) and the [Notifications Guide](gssm-notifications-guide.md).
 
@@ -453,6 +453,36 @@ That is expected (v5.1.1+). GSSM leaves the fan to the miner for its first 10 mi
 ### Docker stops GSSM before it finishes shutting down
 
 Give the container a `stop_grace_period` of 30 seconds or more.
+
+---
+
+## Target Temperature and Device Access
+
+*An Avalon Nano3s on Canaan's newer firmware, v5.2.0+.*
+
+### A Nano3s has no Fan Control section
+
+It is running Canaan's newer firmware, which has no fan speed setting. Its Settings page has a **Target Temperature** section in its place. A section named **Fan** with no settings means that firmware build has no target temperature setting either, and runs the fan by itself.
+
+### "The miner refused the device password"
+
+The miner's web password is not the one GSSM has. Enter the miner's password under **Device Access** on its Settings page. GSSM checks it with the miner as you save, and does not save one the miner refuses. Until you save a new one GSSM sends that miner no changes.
+
+### The miner holds a lower temperature than the target I saved
+
+That is expected. A work mode never runs hotter than its own target: 80 °C in Low, 85 °C in Medium, 90 °C in High. Live Status shows both figures.
+
+### "The miner is calibrating its work mode"
+
+The first time a work mode runs, the miner calibrates it, and takes no target and no work mode change until it has finished. GSSM waits and sets the target afterwards. Nothing needs doing.
+
+### The target was not set again after the miner restarted
+
+GSSM sets it on the next miner check, a minute later by default. If it never happens: check that the miner is not disabled or excluded from notifications (an excluded miner is not checked), and that GSSM can reach the miner on port 8443 as well as 4028.
+
+### Readings work but every change fails
+
+Changes go to the miner over HTTPS on port 8443; readings come from port 4028. Open 8443 between GSSM and the miner.
 
 ---
 

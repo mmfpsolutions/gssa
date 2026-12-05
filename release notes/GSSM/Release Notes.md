@@ -1,6 +1,36 @@
 # GSSM Release Notes
 ## v5.x Series
 
+## v5.2.0
+
+**GSS Miners now works with an Avalon Nano3s on Canaan's newer firmware, and can set the temperature it holds.**
+
+> **No operator action required on upgrade.** A Nano3s on the factory firmware works exactly as before.
+
+### New
+
+- **Avalon Nano3s on Canaan's newer firmware.** Canaan's newer Nano3s firmware takes changes in a different way from the factory firmware. GSS Miners tells the two apart by itself and uses the right one, so work mode, LED and restart work on both. There is nothing to choose and no new device type.
+
+- **Target Temperature (Pro and Enterprise).** The newer firmware has no fan speed setting. Its own fan control holds a temperature, and the new Target Temperature section on the miner's Settings page lets you choose it, from 50 to 90 °C. GSS Miners sets it at once, and sets it again whenever the miner drops it: after the miner restarts, and after a work mode change. One target covers every work mode. A work mode never runs hotter than its own target (80 °C in Low, 85 °C in Medium, 90 °C in High), so a higher target of yours is held back to that. Turning the feature off returns the miner to its own target.
+
+- **Device Access.** On the newer firmware GSS Miners signs in to the miner to make a change. It uses the factory password until you save another one. If you changed the miner's web password, enter it in the new Device Access section of the miner's Settings page. The password is checked with the miner as you save it, a refused one is not saved, and it is stored encrypted.
+
+- **Help page: Fan & Temperature.** A new section of Help & Reference covers Fan Control on the factory firmware, and Target Temperature and Device Access on the newer one.
+
+### Improvements
+
+- **A corrected Bitcoin Cash II badge.** The BCH2 coin badge showed the wrong logo. It now shows the coin's own.
+
+### Good to know
+
+- **A Nano3s on the newer firmware has no Fan Control section,** and Auto Fan Control does not run on it. Target Temperature takes its place. The blue snowflake on the miner's card now means either one is running.
+- **Changes go to the miner over HTTPS on port 8443.** Readings still come from port 4028. If a firewall sits between GSS Miners and the miner, open both.
+- **A miner excluded from notifications is not checked,** so its target is not set again after it restarts.
+- **While the miner calibrates a work mode** it takes no target and no work mode change. GSS Miners waits, and says so on the Settings page.
+- **Target Temperature needs a firmware build that has the setting.** On a build without it, the Settings page shows a Fan section saying the miner runs the fan by itself.
+
+---
+
 ## v5.1.4
 
 **The per-chip voltage and work charts now show which chips are high and which are low.**

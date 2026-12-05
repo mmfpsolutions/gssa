@@ -2,7 +2,7 @@
 
 Complete reference for the `notifications.json` configuration file used by GSS Miners.
 
-*Current for GSS Miners 5.1.0.*
+*Current for GSS Miners 5.2.0.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Miner Control Guide](gssm-miner-control-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 
@@ -20,7 +20,7 @@ Three switches must all be on before an alert is sent: the master `enabled`, the
 
 > **Secrets are encrypted on disk (v1.1.0+).** The email password, the Telegram bot token and every webhook URL are stored encrypted in `notifications.json` and shown masked in the web UI. A plain value typed into the file by hand is encrypted the next time GSSM starts.
 
-> **The `polling` section is used even when notifications are off.** It sets the pace of GSSM's background checks, which Historicals, Schedules, Triggers and Auto Fan Control also run on. See [Polling](#polling).
+> **The `polling` section is used even when notifications are off.** It sets the pace of GSSM's background checks, which Historicals, Schedules, Triggers, Auto Fan Control and Target Temperature also run on. See [Polling](#polling).
 
 ---
 
@@ -290,12 +290,13 @@ What runs on the miner check:
 - **Historicals:** each check is one stored reading for each miner.
 - **Energy tracking.**
 - **Triggers:** the miner check interval is the fastest a rule can react.
+- **Target Temperature** (v5.2.0+): each check compares what the miner is holding with your target, and sets it again when they differ.
 
 So a shorter miner check interval means quicker alerts and triggers, and more requests to your miners.
 
 > **Note:** These are separate from `refresh_intervals` in `config.json`, which only control how often an open dashboard page re-reads your devices.
 
-> **These checks run with notifications off too.** With `enabled: false` no alerts are sent, but Historicals, Schedules, Triggers and Auto Fan Control still run, at the pace set here.
+> **These checks run with notifications off too.** With `enabled: false` no alerts are sent, but Historicals, Schedules, Triggers, Auto Fan Control and Target Temperature still run, at the pace set here.
 
 ---
 
@@ -319,7 +320,7 @@ Silences all alerts for particular miners, pools or nodes. On the Notifications 
 
 Exclusions go by **name**, not by ID. If you rename a miner, pool or node, tick it again.
 
-> **Excluding a miner does more than silence it.** GSSM's background check skips an excluded miner entirely. That also stops its **Historicals** readings, its **energy tracking** and its **triggers**. Its schedule and Auto Fan Control keep running, and it still shows on the dashboard. To silence one kind of alert for every miner, turn that event off under Events.
+> **Excluding a miner does more than silence it.** GSSM's background check skips an excluded miner entirely. That also stops its **Historicals** readings, its **energy tracking**, its **triggers** and its **Target Temperature** (the miner keeps the last target, and GSSM does not set it again after the miner restarts). Its schedule and Auto Fan Control keep running, and it still shows on the dashboard. To silence one kind of alert for every miner, turn that event off under Events.
 
 To pause a miner altogether (no checks, no alerts, no schedule, no triggers), disable it; see `disabled` in the [Configuration Guide](gssm-config-guide.md).
 
