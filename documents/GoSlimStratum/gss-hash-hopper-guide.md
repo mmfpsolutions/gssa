@@ -277,7 +277,7 @@ The hopper port has its own Stratum Settings and VarDiff Settings, on the Hash H
 | Column | Meaning |
 |---|---|
 | State | An icon; see the table below. |
-| Next-block cost | The expected number of hashes to find the chain's next block, from its network difficulty right now. |
+| Next-block cost | The expected number of hashes to find the chain's next block, from its network difficulty right now. From v6.0.3, two small lines under it give the height and the network difficulty (`diff`) of the block the chain is mining now, both from the current block template. On a chain that changes difficulty every block, that figure can differ a little from the Network Difficulty on the coin's dashboard, which shows the last block found. |
 | Weight | The weight saved for the chain. |
 | Weighted cost | Next-block cost divided by weight. This is the figure the hopper ranks chains on, and the lowest is the best chain. The small line under it gives the chain's place ("Lowest", "Rank 2 of 3"). |
 | Blocks / day | The blocks a day to expect on that chain at your hashrate: the hopper's own miners when it has any, otherwise the miners on the selected chains' own ports. |

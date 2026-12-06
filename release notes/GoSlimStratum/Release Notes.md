@@ -5,6 +5,39 @@ Earlier releases: [v5.x](release_notes-5.x.md), [v4.x](release_note-4.x.md), [v3
 
 ---
 
+## v6.0.3
+
+**The Hash Hopper page shows each chain's network difficulty. The coin dashboard's Miners card shows each miner's user agent under its name, and its Recent Blocks card says which miner found each block.**
+
+### 🐇 Hash Hopper: network difficulty on the page
+
+- Under each chain's **Next-block cost** there is a new small line, `diff`, beside the height: the network difficulty of the block that chain is mining now. No more switching to each coin's dashboard to read it.
+- The **Best chain now** card shows the best chain's height and network difficulty too, under its cost.
+- It comes from the chain's current block template, the same place as the cost and the height, so the three always describe the same block.
+- On a chain that changes difficulty every block, it can differ a little from the Network Difficulty on that coin's dashboard, which shows the last block found.
+- Nothing to set. How the hopper chooses a chain has not changed.
+
+### ⛏️ Coin dashboard: the miner's user agent under its name
+
+- The Miners card now shows each worker's user agent on a small line under its name, as the Hash Hopper's Miners card does. You see what the miner sent, for example `bitaxe/BM1370` or `NerdQAxe++/BM1370`, where the old Device column showed a short family name cut at 10 characters.
+- The **Device** column is gone, so the table is narrower.
+- A very long user agent is cut at 32 characters; point at it for the whole text.
+- A worker name shared by several connected devices still shows how many, on the same line.
+
+### 🎯 Coin dashboard: who found each block
+
+- Each entry on the **Recent Blocks** card has a new line, **Found by**, naming the miner that found the block.
+- Click the name for that miner's details page, or point at it for the full worker name.
+
+### 🔧 Also in this release
+
+- The Hash Hopper page's **Rigs connected** card lists its ports in the short form the header badges use: `SV1 3342`, `SV2 (bip324) 34258`.
+- Security: worker names and payout addresses are now always shown as plain text. A worker name is set by the miner, and one containing HTML was being treated as HTML on the coin dashboard's Miners card, the Block History page and the Earnings page. If you run a pool that others can connect to, update.
+- Fixed: a chart could stay empty after a page loaded and only fill in at the next refresh, up to a minute later. Seen on Block History and Pool Earnings; the fix covers every chart in GSS.
+- Bitcoin Cash II (BCH2) has a new default badge: the coin's official logo. A badge you uploaded yourself is kept.
+
+---
+
 ## v6.0.2
 
 **Merged mining picks up a new aux block as soon as the aux coin's pool hears of it.**
