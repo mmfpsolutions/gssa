@@ -5,6 +5,30 @@ Earlier releases: [v5.x](release_notes-5.x.md), [v4.x](release_note-4.x.md), [v3
 
 ---
 
+## v6.0.4
+
+**GoSlimStratum is one year old this month.** In its first year it gained Stratum V2 beside V1, encrypted secrets, DigiDollar support, Odocrypt, four more built-in coins, a build with no C code left in it, and the Hash Hopper. Thank you to everyone who mined with it, reported what was broken and asked for what was missing. Happy Holidays from MMFP Solutions.
+
+**The Hash Hopper page has a hashrate chart, and its Hashrate card totals the fleet's shares.**
+
+### 🐇 Hash Hopper: hashrate chart
+
+- A new **Hopper Hashrate** card, above the Miners card, charts the hashrate of every rig on the hopper port together over the last 100 minutes.
+- It follows the rigs across chains. A coin's own Pool Hashrate chart only sees them while they are on that coin, so it rises and falls as they hop; this one shows the fleet as a whole.
+- Two lines, averaged over 5 and 15 minutes.
+- Shown while the hopper is moving hash. It collapses like the other cards. Nothing to set.
+
+### 🐇 Hash Hopper: shares at a glance
+
+- The **Hashrate** card at the top of the Hash Hopper page now shows the connected rigs' shares together: accepted and rejected, and shares an hour.
+- The rejected total covers every connected rig, so a rig with bad shares shows up here even when its row is on another page of the Miners table.
+
+### 🎂 A December greeting
+
+- Through December, the coin dashboard and the Hash Hopper page carry a one-line birthday and holiday greeting. Close it and it stays closed in that browser.
+
+---
+
 ## v6.0.3
 
 **The Hash Hopper page shows each chain's network difficulty. The coin dashboard's Miners card shows each miner's user agent under its name, and its Recent Blocks card says which miner found each block.**

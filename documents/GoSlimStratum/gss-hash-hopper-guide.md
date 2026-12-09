@@ -299,6 +299,10 @@ The **State** column shows:
 
 **Switch rules card.** The threshold and dwell in force, the values you configured, and what the install offset is doing.
 
+**Hashrate card.** The hashrate of the hopper's rigs together, and under it their shares together: accepted and rejected (green and red, as in the Miners table), then shares an hour. Only connected rigs are counted, so the figures are the sum of the Miners table's connected rows, and they start again when a rig reconnects or you reset the miner statistics.
+
+**Hopper Hashrate chart.** The hashrate of every rig on the hopper port together, whichever chain they are mining, over the last 100 minutes. It has a 5-minute and a 15-minute line, both worked out from the rigs' shares. A coin's own Pool Hashrate chart shows the hopper's rigs only while they are on that coin, so it rises and falls as they hop; this chart does not. It is shown while the hopper is moving hash.
+
 **Miners table.** Each rig, the chain it is on, its hashrate and difficulty. **Shares** is what the hopper port has accepted from the rig since it connected, on every chain. A rig that has left the hopper port stays in the table, under the connected ones, with a red badge, for as long as the hopper has share records for it. The red ✕ deletes that one rig's hopper records. A rig's name opens its **details page**: hashrate history, share submissions, difficulty adjustments, its best share on any chain and the blocks it has found on every chain.
 
 **Profiles table.** Under **Can mine**, each chain the profile has an address for. **Time and shares** is the time the profile's rigs have spent on that chain and the shares accepted there, counted since GoSlimStratum started.
