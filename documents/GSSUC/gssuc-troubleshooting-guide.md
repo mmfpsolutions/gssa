@@ -1,6 +1,6 @@
 # GoSlimStratum User Client (GSSUC) Troubleshooting Guide
 
-Symptoms and what they mean. Many of them are not faults. Accurate for GSSUC 2.0.0.
+Symptoms and what they mean. Many of them are not faults. Accurate for GSSUC 2.0.1.
 
 Other GSSUC guides: the [User Guide](gssuc-user-guide.md) and the [Configuration Guide](gssuc-config-guide.md).
 

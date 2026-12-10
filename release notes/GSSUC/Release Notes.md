@@ -1,6 +1,26 @@
 # GSSUC Release Notes
 ## v2.x Series
 
+## v2.0.1
+
+**Five missing coin badges.** Pools for Bitcoin II, Bitcoin Cash II, Dogecoin, Fractal Bitcoin and
+Litecoin now show their own badge.
+
+### Fixed
+
+- **Bitcoin II (`BC2`), Bitcoin Cash II (`BCH2`), Dogecoin (`DOGE`) and Fractal Bitcoin (`FB`) have
+  their badges.** A pool with one of these symbols showed the Bitcoin badge on the home page, and no
+  badge at all on the Hash Hopper pages.
+- **Litecoin (`LTC`) shows its badge.** It showed an empty space before.
+
+### Good to know
+
+- **Nothing to change.** The badge is picked by the pool's **Symbol**, so a pool whose symbol is `BC2`,
+  `BCH2`, `DOGE`, `FB` or `LTC` shows it as soon as you update.
+- **A pool with its own Icon URL keeps that icon.**
+
+---
+
 ## v2.0.0
 
 **GSSUC now shows the Hash Hopper.** GoSlimStratum 6.0.0 added the Hash Hopper, one stratum port that

@@ -1,6 +1,6 @@
 # GoSlimStratum User Client (GSSUC) Configuration Guide
 
-Complete reference for the `config.json` configuration file used by GSSUC. Accurate for GSSUC 2.0.0.
+Complete reference for the `config.json` configuration file used by GSSUC. Accurate for GSSUC 2.0.1.
 
 > [!TIP]
 > Every setting in this guide is on the **Configuration** page of the admin panel (the gear icon, then your PIN). Change settings there: it checks what you enter, keeps a backup copy of the file and applies the change without a restart. This guide lists each setting by its name in `config.json` so that you can read the file, not so that you edit it by hand.
@@ -161,7 +161,7 @@ Defines which coins/pools are available to miners in the GSSUC dashboard. Each e
 
 > **Tip:** To temporarily remove a coin from the public dashboard without deleting its config, set `enabled: false`.
 
-**Coin badges.** With `icon_url` empty, GSSUC shows its built-in badge for the pool's `symbol`. Built-in badges: `BCH`, `BSV`, `BTC`, `BTCS` (v2.0.0+), `CRW`, `DGB`, `EMC`, `PPC`, `WJK` (v2.0.0+), `XEC`, `XMY`, `XRO`. A symbol with no built-in badge shows the Bitcoin badge on the home page; give that pool an `icon_url` to show its own.
+**Coin badges.** With `icon_url` empty, GSSUC shows its built-in badge for the pool's `symbol`. Built-in badges: `BC2` (v2.0.1+), `BCH`, `BCH2` (v2.0.1+), `BSV`, `BTC`, `BTCS` (v2.0.0+), `CRW`, `DGB`, `DOGE` (v2.0.1+), `EMC`, `FB` (v2.0.1+), `LTC` (v2.0.1+), `PPC`, `WJK` (v2.0.0+), `XEC`, `XMY`, `XRO`. A symbol with no built-in badge shows the Bitcoin badge on the home page; give that pool an `icon_url` to show its own.
 
 The Mining Pools section of the Configuration page has one card per pool, an **Add Pool** button, and a button on each card to remove it.
 

@@ -1,6 +1,6 @@
 # GoSlimStratum User Client (GSSUC) User Guide
 
-What GSSUC is, how to install it, what each page shows, and how to turn on the Hash Hopper pages. Accurate for GSSUC 2.0.0.
+What GSSUC is, how to install it, what each page shows, and how to turn on the Hash Hopper pages. Accurate for GSSUC 2.0.1.
 
 Other GSSUC guides: the [Configuration Guide](gssuc-config-guide.md) (every setting) and the [Troubleshooting Guide](gssuc-troubleshooting-guide.md).
 
