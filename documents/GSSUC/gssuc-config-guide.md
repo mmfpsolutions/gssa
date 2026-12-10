@@ -1,6 +1,6 @@
 # GoSlimStratum User Client (GSSUC) Configuration Guide
 
-Complete reference for the `config.json` configuration file used by GSSUC. Accurate for GSSUC 2.0.1.
+Complete reference for the `config.json` configuration file used by GSSUC. Accurate for GSSUC 2.0.3.
 
 > [!TIP]
 > Every setting in this guide is on the **Configuration** page of the admin panel (the gear icon, then your PIN). Change settings there: it checks what you enter, keeps a backup copy of the file and applies the change without a restart. This guide lists each setting by its name in `config.json` so that you can read the file, not so that you edit it by hand.

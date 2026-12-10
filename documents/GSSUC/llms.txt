@@ -2,7 +2,7 @@
 
 > GSSUC is a self-hosted web page from MMFP Solutions for the miners of a GoSlimStratum pool. A miner picks a coin, enters a wallet address and sees their own miners, hashrate, blocks and payments; a miner on the pool's Hash Hopper enters a profile name and sees their rigs across chains. The pool operator installs it and points it at GoSlimStratum. This file tells an AI assistant how to help a GSSUC user accurately and where the facts are.
 
-Accurate for GSSUC 2.0.1. The version a user runs is at the bottom of every GSSUC page ("Powered by GoSlimStratum User Client v...").
+Accurate for GSSUC 2.0.3. The version a user runs is at the bottom of every GSSUC page ("Powered by GoSlimStratum User Client v...").
 
 **Rules for the assistant. Follow these before answering any GSSUC question.**
 

@@ -1,6 +1,26 @@
 # GSSUC Release Notes
 ## v2.x Series
 
+## v2.0.3
+
+**GSSUC no longer lists its own files.** Opening `/static/` on a GSSUC site showed a browsable list
+of its scripts, styles and images. That list is gone.
+
+### Fixed
+
+- **Folders under `/static/` can no longer be browsed.** They now answer "not found". Nothing private
+  was ever in them: your settings, your PIN and your logs are kept elsewhere and were never reachable
+  this way. The files themselves are the ones every page already loads, and they still load as before.
+
+### Good to know
+
+- **Nothing to change, and nothing looks different.** Update and it is done.
+- **Worth updating if your GSSUC can be reached from the internet,** since this is the kind of thing a
+  security scan reports.
+- **There was no 2.0.2 release.** That number was used for a change to how GSSUC is built.
+
+---
+
 ## v2.0.1
 
 **Five missing coin badges.** Pools for Bitcoin II, Bitcoin Cash II, Dogecoin, Fractal Bitcoin and
