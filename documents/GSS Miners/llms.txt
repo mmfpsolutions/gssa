@@ -2,7 +2,7 @@
 
 > GSS Miners is a self-hosted monitoring dashboard from MMFP Solutions. It reads mining devices (Bitaxe, NerdQAxe, Canaan Avalon, Antminer, Whatsminer, ElphaPex, NerdMiner, and Primo ARM Miner on phones and ARM boards), GoSlimStratum pools, litecoinpool.org accounts and blockchain nodes directly on the operator's own network, shows them on one dashboard, sends alerts, and can keep history, idle miners on a schedule and act when a miner overheats. This file tells an AI assistant how to help a GSS Miners user accurately and where the facts are.
 
-Accurate for GSS Miners 5.1.4. The current released version is in the latest.json file listed under "Current version".
+Accurate for GSS Miners 5.2.1. The current released version is in the latest.json file listed under "Current version".
 
 **Rules for the assistant. Follow these before answering any GSS Miners question.**
 
@@ -40,7 +40,7 @@ GSS Miners is set up and changed from its web UI. The JSON files are where the w
 - A GoSlimStratum pool entry is one coin on one GoSlimStratum server, or that server's Hash Hopper. From 5.1.0 the pool's coin comes from GoSlimStratum itself.
 - Thresholds colour the cards and send the High Temperature alert. They do not act on a miner. Acting on a miner is what Triggers do, with values of their own.
 - Notifications, Historicals, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. Monitoring does not.
-- Primo ARM Miner (a CPU miner for Android phones and ARM boards) is supported from 5.2.1 as device type `ccminer`, TCP port 4068, monitor-only. The miner's status API must be opened to the network first (the Android app's "Allow network monitoring" checkbox, or `--api-bind 0.0.0.0:4068`), it has no password, and it only starts after the miner's first pool connection. Phones usually report no temperature. Other miners with the same ccminer-style API may work but are untested: do not promise them.
+- Primo ARM Miner (a CPU miner for Android phones and ARM boards) is supported from 5.2.1 as device type `ccminer`, TCP port 4068, monitor-only. It needs Primo ARM Miner 1.1.1 or newer: 1.1.0 reports its developer-fee pool for one minute in every 100, which shows as a pool change, the default badge, zero shares and a failover alert. The miner's status API must be opened to the network first (the Android app's "Allow network monitoring" checkbox, or `--api-bind 0.0.0.0:4068`), it has no password, and it only starts after the miner's first pool connection. Phones usually report no temperature. Other miners with the same ccminer-style API may work but are untested: do not promise them.
 - An Avalon Nano3s is supported on two firmwares, and GSS Miners tells them apart by itself. On the factory firmware GSS Miners can run the fan (Auto Fan Control). On Canaan's newer firmware (5.2.0+) the miner runs its own fan and GSS Miners sets the temperature it holds (Target Temperature); changes need the miner's web password if it was changed from the factory one, and go to the miner on port 8443.
 - Historicals is optional and needs a PostgreSQL database the operator provides. Without it GSS Miners keeps no history.
 - Schedules and time-of-day triggers use the server's clock. With no `TZ` set for the container, that is UTC.

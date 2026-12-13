@@ -2,7 +2,7 @@
 
 Complete reference for the `config.json` configuration file used by GSS Miners.
 
-*Current for GSS Miners 5.2.0.*
+*Current for GSS Miners 5.2.1.*
 
 See also the [Miner Control Guide](gssm-miner-control-guide.md) (Standby, Schedules, Triggers, Auto Fan Control, Target Temperature), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 
@@ -132,7 +132,7 @@ The `miners` array lists each mining device. GSSM talks to each device directly,
 | `cgminer` | CGMiner-compatible ASICs (Antminer S-series, including vnish firmware) | `tcp` | `4028` |
 | `canaan` | Canaan Avalon Q and Avalon Nano3s | `tcp` | `4028` |
 | `whatsminer` | MicroBT Whatsminer M30S, M50 and M60 series (BTMiner firmware) | `tcp` | `4433` |
-| `ccminer` | Primo ARM Miner, a CPU miner for Android phones and ARM boards (v5.2.1+). See below | `tcp` | `4068` |
+| `ccminer` | Primo ARM Miner 1.1.1 or newer, a CPU miner for Android phones and ARM boards (v5.2.1+). See below | `tcp` | `4068` |
 
 What GSSM can do on each family:
 
@@ -151,7 +151,7 @@ Standby, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro
 
 ### Primo ARM Miner and the `ccminer` type (v5.2.1+)
 
-The `ccminer` type reads the status API that ccminer made common. It is tested with **Primo ARM Miner**. Other miners with the same API may work but have not been tested.
+The `ccminer` type reads the status API that ccminer made common. It is tested with **Primo ARM Miner**, and needs version **1.1.1 or newer** of it. Other miners with the same API may work but have not been tested.
 
 **Open the API on the miner first.** By default the miner answers only on the device it runs on.
 
@@ -166,6 +166,7 @@ What GSSM shows: hashrate, accepted and rejected shares, the pool and its coin b
 What it does not show, because the miner does not report it: power, fans, expected hashrate. Temperature shows only when the miner reports one; Android phones usually do not.
 
 - **The API has no password.** Keep the miner on a network you trust.
+- **Use Primo ARM Miner 1.1.1 or newer.** Version 1.1.0 reports its developer-fee pool for one minute in every 100, and GSSM shows that as a pool change. See the Troubleshooting Guide.
 - **A phone is not an ASIC.** It drops off Wi-Fi and restarts more often. If its offline alerts are noise, exclude it from notifications (which also stops its history).
 - **Coin badge:** worked out from the wallet address like any miner. A coin GSSM does not know shows the default badge until you add it in the Coin Map.
 

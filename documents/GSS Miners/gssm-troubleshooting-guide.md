@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Many of them are not faults: they are a setting, a device that cannot report something, or a figure that means something other than it seems.
 
-*Current for GSS Miners 5.2.0.*
+*Current for GSS Miners 5.2.1.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Miner Control Guide](gssm-miner-control-guide.md) and the [Notifications Guide](gssm-notifications-guide.md).
 
@@ -74,6 +74,10 @@ The miner's status API answers only on the device itself until you open it.
 - **The miner must have reached its pool at least once.** It opens the API only after its first pool connection, so a miner that cannot reach its pool shows offline in GSSM. Once it has connected, losing the pool later shows as online with zero hashrate.
 - **Check it from the GSSM server:** `printf 'summary\n' | nc -w 3 <miner-ip> 4068`. A line starting `NAME=` means the API is open. With `curl`, add `--http0.9` (`curl --http0.9 -s http://<miner-ip>:4068/summary`); without it curl prints nothing even when the miner answers.
 - **The entry:** device type `ccminer`, address type `tcp`, the bare IP, port `4068`.
+
+### A Primo ARM Miner shows a different pool for a minute, with the default badge and zero shares
+
+The miner is on Primo ARM Miner 1.1.0. Primo mines for its developer for one minute in every 100, and version 1.1.0 reports that pool while it does. GSSM shows what the miner reports: the host changes, the coin badge becomes the default one, shares read zero, and a failover alert is sent each way. Update the miner to **1.1.1 or newer**, which reports your own pool the whole time.
 
 ### A Primo ARM Miner shows no temperature
 

@@ -17,6 +17,7 @@
 
 ### Good to know
 
+- **Use Primo ARM Miner 1.1.1 or newer.** Version 1.1.0 reports its developer-fee pool for one minute in every 100. GSS Miners shows that as a pool change: a different host, the default coin badge, zero shares and a failover alert each way.
 - **Open the miner's API to your network first.** By default it answers only on the device itself. In the Android app tick **Allow network monitoring** and start mining again; on the command line add `--api-bind 0.0.0.0:4068`. Then add the miner with its IP address, address type TCP and port 4068.
 - **The API has no password.** Keep the miner on a network you trust.
 - **Monitor-only.** No settings page, restart, standby or schedules. Alert-only triggers work (Pro and Enterprise).
