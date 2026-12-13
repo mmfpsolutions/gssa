@@ -1,6 +1,28 @@
 # GSSM Release Notes
 ## v5.x Series
 
+## v5.2.1
+
+**GSS Miners can now show Primo ARM Miner, a CPU miner for Android phones and ARM boards.**
+
+> **No operator action required on upgrade.**
+
+### New
+
+- **Primo ARM Miner.** A new device type, `CCMiner`, reads the miner's status API. Its card shows hashrate, shares, the pool and coin badge, assigned difficulty, best share since it started and uptime. The Details page adds a Hashrate · By Thread chart, one bar per thread, marked `big` or `little` on a phone with two kinds of core. Other miners with the same ccminer-style API may work but have not been tested.
+
+- **Auto-Discover finds it.** The TCP scan now also checks port 4068.
+
+- **Its own thresholds.** A CCMiner set on the Configuration page: Temperature (70 / 85 °C) and Reject Rate (1 / 5 %).
+
+### Good to know
+
+- **Open the miner's API to your network first.** By default it answers only on the device itself. In the Android app tick **Allow network monitoring** and start mining again; on the command line add `--api-bind 0.0.0.0:4068`. Then add the miner with its IP address, address type TCP and port 4068.
+- **The API has no password.** Keep the miner on a network you trust.
+- **Monitor-only.** No settings page, restart, standby or schedules. Alert-only triggers work (Pro and Enterprise).
+- **No temperature on most phones.** Android does not let the miner read it, so the card shows none. There is no power or fan reading either, so no energy tracking for these miners.
+- **The miner opens its API after its first pool connection.** One that has never reached its pool shows offline; one that loses its pool later shows online with zero hashrate.
+
 ## v5.2.0
 
 **GSS Miners now works with an Avalon Nano3s on Canaan's newer firmware, and can set the temperature it holds.**

@@ -49,7 +49,7 @@ A miner's **Settings** page (the **Settings** link on its **Details** page) show
 - **Avalon Q and Avalon Nano3s:** work mode; on a Nano3s also the LED and the fan. A Nano3s on Canaan's newer firmware has a target temperature in place of the fan, and a Device Access section (below).
 - **ElphaPex DG-Home1:** work mode (**Sleep**, **Low**, **Normal**, **Overclock**).
 - **NerdMiner:** its own settings.
-- **Antminer / CGMiner and Whatsminer:** no settings page.
+- **Antminer / CGMiner, Whatsminer and Primo ARM Miner (`ccminer`):** no settings page.
 
 Good to know:
 
@@ -86,7 +86,7 @@ Standby idles a miner without unplugging it. Mining stops and power draw falls, 
 | NerdQAxe | Almost nothing | **Waking it restarts it.** That is how its firmware works; expect the usual restart delay. |
 | ElphaPex DG-Home1 | About 25 W | No Power card: its **Sleep** work mode is its standby, and GSSM treats it as one. |
 
-Avalon Nano3s, NerdMiner, Antminers and Whatsminers have no standby.
+Avalon Nano3s, NerdMiner, Antminers, Whatsminers and Primo ARM Miner have no standby.
 
 What to expect:
 

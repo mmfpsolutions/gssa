@@ -132,6 +132,7 @@ The `miners` array lists each mining device. GSSM talks to each device directly,
 | `cgminer` | CGMiner-compatible ASICs (Antminer S-series, including vnish firmware) | `tcp` | `4028` |
 | `canaan` | Canaan Avalon Q and Avalon Nano3s | `tcp` | `4028` |
 | `whatsminer` | MicroBT Whatsminer M30S, M50 and M60 series (BTMiner firmware) | `tcp` | `4433` |
+| `ccminer` | Primo ARM Miner, a CPU miner for Android phones and ARM boards (v5.2.1+). See below | `tcp` | `4068` |
 
 What GSSM can do on each family:
 
@@ -144,8 +145,29 @@ What GSSM can do on each family:
 | `nerdminer` | Yes | Yes | Yes | No | No | Yes (alert or restart only) |
 | `cgminer` | Yes | No | No | No | No | Yes (alert only) |
 | `whatsminer` | Yes | No | No | No | No | Yes (alert only) |
+| `ccminer` | Yes | No | No | No | No | Yes (alert only) |
 
 Standby, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. The [Miner Control Guide](gssm-miner-control-guide.md) covers them.
+
+### Primo ARM Miner and the `ccminer` type (v5.2.1+)
+
+The `ccminer` type reads the status API that ccminer made common. It is tested with **Primo ARM Miner**. Other miners with the same API may work but have not been tested.
+
+**Open the API on the miner first.** By default the miner answers only on the device it runs on.
+
+- **Android app:** tick **Allow network monitoring**, then stop and start mining.
+- **Command line:** add `--api-bind 0.0.0.0:4068`.
+- **Config file:** set `"api-bind": "0.0.0.0:4068"`.
+
+Then add the miner with its IP address, `addressType` `tcp` and port `4068`, or let Auto-Discover find it.
+
+What GSSM shows: hashrate, accepted and rejected shares, the pool and its coin badge, assigned difficulty, the best share since the miner started, uptime, and on the Details page the hashrate of each thread (marked `big` or `little` on a phone with two kinds of core).
+
+What it does not show, because the miner does not report it: power, fans, expected hashrate. Temperature shows only when the miner reports one; Android phones usually do not.
+
+- **The API has no password.** Keep the miner on a network you trust.
+- **A phone is not an ASIC.** It drops off Wi-Fi and restarts more often. If its offline alerts are noise, exclude it from notifications (which also stops its history).
+- **Coin badge:** worked out from the wallet address like any miner. A coin GSSM does not know shows the default badge until you add it in the Coin Map.
 
 ### No model to set (v4.0.0+)
 
@@ -368,6 +390,7 @@ Which set a miner uses:
 | `canaan` | A `canaan` miner GSSM has not been able to name yet |
 | `elphapex` | Every `elphapex` miner |
 | `whatsminer` | Every `whatsminer` miner |
+| `ccminer` | Every `ccminer` miner |
 
 NerdMiner has no threshold set.
 
@@ -394,6 +417,7 @@ Defaults, as `warning` / `critical`:
 | `canaan` | 70 / 85 | 95 / 80 | none | 0.01 / 1 | 90 / 100 |
 | `elphapex` | 70 / 85 | 95 / 80 | `hwErrorRate` 0.01 / 1 | 0.01 / 1 | 90 / 100 |
 | `whatsminer` | 85 / 95 | 95 / 80 | `hwErrorRate` 1 / 5 | 1 / 5 | 80 / 95 |
+| `ccminer` | 70 / 85 | none | none | 1 / 5 | none |
 
 A value you leave out takes its default.
 
@@ -594,7 +618,7 @@ Two ways, both from the Configuration page.
 **Auto-Discover (v1.1.0+).** Scans your network and lists the miners, GoSlimStratum pools and nodes it finds; tick the ones you want and add them.
 
 - Enter your subnet in CIDR form, such as `192.168.1.0/24`.
-- Miners are found over HTTP (AxeOS, NerdMiner, ElphaPex) and TCP (CGMiner and Canaan on port 4028, Whatsminer on port 4433).
+- Miners are found over HTTP (AxeOS, NerdMiner, ElphaPex) and TCP (CGMiner and Canaan on port 4028, Whatsminer on port 4433, Primo ARM Miner on port 4068).
 - Pools and nodes are found by asking each GoSlimStratum server. A GoSlimStratum on the same machine as GSSM is found without a scan.
 - A discovered pool comes with its coin already chosen, read from GSS (v5.1.0+). A GSS server's Hash Hopper is offered as its own entry.
 - Adding pools or nodes this way turns their section on for you.
@@ -623,7 +647,7 @@ A license key is pasted into the **License** page (opened from the Version page,
 ## Common Mistakes to Avoid
 
 - **Editing `config.json` while GSSM is running and expecting it to apply at once.** A hand edit is read at the next restart, or at the next save from the web UI. A save from the web UI to the same section (the miners list, for example) before then writes over your edit. Safest: stop GSSM, edit, start it.
-- **A bare IP for an HTTP miner.** AxeOS, NerdMiner and ElphaPex miners need the `http://` in front; CGMiner, Canaan and Whatsminer take the IP alone.
+- **A bare IP for an HTTP miner.** AxeOS, NerdMiner and ElphaPex miners need the `http://` in front; CGMiner, Canaan, Whatsminer and CCMiner take the IP alone.
 - **The wrong port for a Whatsminer.** It is `4433`, not `4028`.
 - **Adding one GoSlimStratum entry and expecting every coin.** Each coin's pool is its own entry, with its own `gssCoinKey`. Auto-Discover adds them all for you.
 - **Guessing the `gssCoinKey`.** It must be the key exactly as GSS has it. Use **Lookup Keys**.

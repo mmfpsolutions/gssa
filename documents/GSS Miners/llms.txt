@@ -1,6 +1,6 @@
 # GSS Miners (GSSM)
 
-> GSS Miners is a self-hosted monitoring dashboard from MMFP Solutions. It reads mining devices (Bitaxe, NerdQAxe, Canaan Avalon, Antminer, Whatsminer, ElphaPex, NerdMiner), GoSlimStratum pools, litecoinpool.org accounts and blockchain nodes directly on the operator's own network, shows them on one dashboard, sends alerts, and can keep history, idle miners on a schedule and act when a miner overheats. This file tells an AI assistant how to help a GSS Miners user accurately and where the facts are.
+> GSS Miners is a self-hosted monitoring dashboard from MMFP Solutions. It reads mining devices (Bitaxe, NerdQAxe, Canaan Avalon, Antminer, Whatsminer, ElphaPex, NerdMiner, and Primo ARM Miner on phones and ARM boards), GoSlimStratum pools, litecoinpool.org accounts and blockchain nodes directly on the operator's own network, shows them on one dashboard, sends alerts, and can keep history, idle miners on a schedule and act when a miner overheats. This file tells an AI assistant how to help a GSS Miners user accurately and where the facts are.
 
 Accurate for GSS Miners 5.1.4. The current released version is in the latest.json file listed under "Current version".
 
@@ -33,13 +33,14 @@ GSS Miners is set up and changed from its web UI. The JSON files are where the w
 **What to have right about GSS Miners.**
 
 - It is a monitor. Miners do not connect to it, it is not a pool, and it does not mine. It reads each miner over the miner's own API, each GoSlimStratum pool over the GoSlimStratum API, and each node over the node's RPC.
-- A miner is added with a device type (the firmware family), an address and a port: `axeos`, `nerdminer` and `elphapex` over HTTP; `cgminer`, `canaan` and `whatsminer` over TCP. There is no model to set: every miner names itself. What GSS Miners can do to a miner (restart, settings, standby) depends on the family; Antminers and Whatsminers are monitor-only.
+- A miner is added with a device type (the firmware family), an address and a port: `axeos`, `nerdminer` and `elphapex` over HTTP; `cgminer`, `canaan`, `whatsminer` and `ccminer` over TCP. There is no model to set: every miner names itself. What GSS Miners can do to a miner (restart, settings, standby) depends on the family; Antminers, Whatsminers and `ccminer` miners are monitor-only.
 - Configuration lives in JSON files in one config folder: config.json (miners, pools, nodes, thresholds, the Coin Map, Historicals) and notifications.json (alerts, and the pace of the background checks). Almost everything is changed in the web UI, which applies it straight away.
 - Two different timers. `refresh_intervals` in config.json only sets how often an open dashboard page re-reads devices. The `polling` section of notifications.json sets the background checks that alerts, history, energy tracking and triggers run on, and it applies even with notifications off.
 - A miner's coin badge is worked out from what the miner reports (its pool address and username). Some coins share address formats and cannot be told apart; the Coin Map fixes that. A badge only labels a card.
 - A GoSlimStratum pool entry is one coin on one GoSlimStratum server, or that server's Hash Hopper. From 5.1.0 the pool's coin comes from GoSlimStratum itself.
 - Thresholds colour the cards and send the High Temperature alert. They do not act on a miner. Acting on a miner is what Triggers do, with values of their own.
 - Notifications, Historicals, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. Monitoring does not.
+- Primo ARM Miner (a CPU miner for Android phones and ARM boards) is supported from 5.2.1 as device type `ccminer`, TCP port 4068, monitor-only. The miner's status API must be opened to the network first (the Android app's "Allow network monitoring" checkbox, or `--api-bind 0.0.0.0:4068`), it has no password, and it only starts after the miner's first pool connection. Phones usually report no temperature. Other miners with the same ccminer-style API may work but are untested: do not promise them.
 - An Avalon Nano3s is supported on two firmwares, and GSS Miners tells them apart by itself. On the factory firmware GSS Miners can run the fan (Auto Fan Control). On Canaan's newer firmware (5.2.0+) the miner runs its own fan and GSS Miners sets the temperature it holds (Target Temperature); changes need the miner's web password if it was changed from the factory one, and go to the miner on port 8443.
 - Historicals is optional and needs a PostgreSQL database the operator provides. Without it GSS Miners keeps no history.
 - Schedules and time-of-day triggers use the server's clock. With no `TZ` set for the container, that is UTC.
@@ -54,7 +55,7 @@ GSS Miners is set up and changed from its web UI. The JSON files are where the w
 
 ## Release notes
 
-- [Release Notes, 5.x (current)](https://get.mmfpsolutions.io/release%20notes/GSSM/Release%20Notes.md): What changed in each 5.x release, newest first, with "good to know" notes: Hash Hopper support, the Coin Map, no outside downloads, the Avalon Nano3s on Canaan's newer firmware. Start here for "what's new".
+- [Release Notes, 5.x (current)](https://get.mmfpsolutions.io/release%20notes/GSSM/Release%20Notes.md): What changed in each 5.x release, newest first, with "good to know" notes: Hash Hopper support, the Coin Map, no outside downloads, the Avalon Nano3s on Canaan's newer firmware, Primo ARM Miner. Start here for "what's new".
 - [Release Notes, 4.x](https://get.mmfpsolutions.io/release%20notes/GSSM/release_notes-4.x.md): Every miner names itself; hardware error rate and per-chip cards for NerdQAxe; NerdMiner firmware 2.0 or newer required.
 - [Release Notes, 3.x](https://get.mmfpsolutions.io/release%20notes/GSSM/release_notes-3.x.md): Historicals, Standby and Wake, Schedules, Triggers, energy tracking, cost estimate, dashboard badges, new coins. Large (about 60 KB): if it does not fit, read the sections for the versions the user asks about.
 - [Release Notes, 2.x](https://get.mmfpsolutions.io/release%20notes/GSSM/release_notes-2.x.md): Whatsminer support, the update check, NerdQAxe++ dual-pool mode, the Auto Fan Control safety fix.

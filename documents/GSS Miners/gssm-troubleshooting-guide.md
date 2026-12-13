@@ -59,12 +59,25 @@ The card gives the reason:
 
 Check its entry against the Device Types table in the Configuration Guide:
 
-- **HTTP devices need the `http://`.** AxeOS, NerdMiner and ElphaPex take `http://192.168.1.100`; CGMiner, Canaan and Whatsminer take the bare IP.
-- **The port must match the family.** `80` for HTTP devices, `4028` for CGMiner and Canaan, `4433` for Whatsminer.
+- **HTTP devices need the `http://`.** AxeOS, NerdMiner and ElphaPex take `http://192.168.1.100`; CGMiner, Canaan, Whatsminer and CCMiner take the bare IP.
+- **The port must match the family.** `80` for HTTP devices, `4028` for CGMiner and Canaan, `4433` for Whatsminer, `4068` for CCMiner.
 - **The device type must be the firmware family.** A NerdQAxe is `axeos`; an Avalon Q or Nano3s is `canaan`; an Antminer is `cgminer`.
 - **The GSSM server must be able to reach the miner's network.** Try the miner's own web page from the same machine.
 
 Auto-Discover fills all of this in for you.
+
+### A Primo ARM Miner never comes online (v5.2.1+)
+
+The miner's status API answers only on the device itself until you open it.
+
+- **Open it.** In the Android app tick **Allow network monitoring**, then stop and start mining: the setting takes effect when mining next starts. On the command line add `--api-bind 0.0.0.0:4068`.
+- **The miner must have reached its pool at least once.** It opens the API only after its first pool connection, so a miner that cannot reach its pool shows offline in GSSM. Once it has connected, losing the pool later shows as online with zero hashrate.
+- **Check it from the GSSM server:** `printf 'summary\n' | nc -w 3 <miner-ip> 4068`. A line starting `NAME=` means the API is open. With `curl`, add `--http0.9` (`curl --http0.9 -s http://<miner-ip>:4068/summary`); without it curl prints nothing even when the miner answers.
+- **The entry:** device type `ccminer`, address type `tcp`, the bare IP, port `4068`.
+
+### A Primo ARM Miner shows no temperature
+
+The miner reports none. Android does not let an app read the phone's temperature sensors on most phones. Nothing is wrong with GSSM or the miner.
 
 ### A NerdMiner went offline after updating GSSM to 4.0
 
@@ -314,7 +327,7 @@ The badge appears only where the device has something to schedule or a rule it c
 
 ### The Standby choice on a protective rule is greyed out
 
-That device has no standby or sleep state (Avalon Nano3s, Antminer, Whatsminer). The rule can alert instead.
+That device has no standby or sleep state (Avalon Nano3s, Antminer, Whatsminer, Primo ARM Miner). The rule can alert instead.
 
 ### A reading cannot be picked for a rule
 
@@ -374,7 +387,7 @@ AxeOS 2.15 changed how pool settings are stored. Fixed in GSSM v3.1.1. If you ch
 
 ### Restart buttons and settings pages are missing or refused
 
-`disableSettings` is `true` (it blocks every change to a miner from the web UI), or the device is monitor-only (Antminer, Whatsminer).
+`disableSettings` is `true` (it blocks every change to a miner from the web UI), or the device is monitor-only (Antminer, Whatsminer, Primo ARM Miner).
 
 ### The Configuration page is read-only
 

@@ -156,7 +156,7 @@ Example configs: [documents/examples/GoSlimStratum/](https://github.com/mmfpsolu
 
 ### GSS Miners (GSSM)
 
-GSS Miners is a monitoring dashboard for mining devices (Bitaxe, NerdQAxe, Avalon Q, Nano3s, Antminer, Whatsminer, ElphaPex, NerdMiner), GoSlimStratum pools, litecoinpool.org accounts and blockchain nodes — all in one place.
+GSS Miners is a monitoring dashboard for mining devices (Bitaxe, NerdQAxe, Avalon Q, Nano3s, Antminer, Whatsminer, ElphaPex, NerdMiner, Primo ARM Miner), GoSlimStratum pools, litecoinpool.org accounts and blockchain nodes — all in one place.
 
 | Document                                                                                                                                               | Description                                                                    |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
