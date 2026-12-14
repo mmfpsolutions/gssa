@@ -54,13 +54,14 @@ GoSlimStratum is set up and changed from its web UI. The JSON files are where th
 - Miners can connect over Stratum V1, or Stratum V2 on SHA256d coins.
 - The dashboard's hashrate is worked out from the shares a miner submits. It is not read from the miner, so short-window figures are noisy.
 - The web UI, the API and all history need metrics enabled with a PostgreSQL database.
+- The web UI can be installed as an app on a phone's home screen (iPhone, iPad and Android) or a desktop. There is no app-store app. The steps, and what needs HTTPS, are under "Installing GoSlimStratum as an App" in the Global Configuration Guide.
 - The Hash Hopper (6.0.0) moves SHA256d miners between the operator's own coin pools from one port of its own. It chooses by expected hashes per block and operator-set weights, not by price.
 
 ## Guides
 
 - [Troubleshooting Guide](https://get.mmfpsolutions.io/documents/GoSlimStratum/gss-troubleshooting-guide.md): Symptoms and what they mean: a pool that won't start, a miner that can't connect, hashrate and share questions, blocks and orphans, payout errors, notifications that don't arrive, settings that don't take effect. Also the built-in Diagnostics page, VarDiff Simulator and Config Summary. Read this first for any problem.
 - [Coin Configuration Guide](https://get.mmfpsolutions.io/documents/GoSlimStratum/gss-coin-config-guide.md): Every per-coin setting: coin types and algorithms, the node connection, ZMQ, node failover, merged mining, stratum and starting difficulty, worker names, Stratum V2 listeners, mining address and address formats, VarDiff and flood protection, Coin Alerts, payouts and maturity, the explorer. Read this for any question about adding or tuning a coin, connecting miners, or payouts.
-- [Global Configuration Guide](https://get.mmfpsolutions.io/documents/GoSlimStratum/gss-global-config-guide.md): Every global setting: pool name, timeouts, logging, the database and data retention, cleanup, the web UI, Default Pool, Coin Value, the update check, Stratum V2 keys, and the whole of notifications.json (email, Telegram, Discord, webhooks, events).
+- [Global Configuration Guide](https://get.mmfpsolutions.io/documents/GoSlimStratum/gss-global-config-guide.md): Every global setting: pool name, timeouts, logging, the database and data retention, cleanup, the web UI, installing it as an app on iPhone and Android, Default Pool, Coin Value, the update check, Stratum V2 keys, and the whole of notifications.json (email, Telegram, Discord, webhooks, events).
 - [Hash Hopper Guide](https://get.mmfpsolutions.io/documents/GoSlimStratum/gss-hash-hopper-guide.md): What the Hash Hopper is, which coins can take part, setup step by step, the miner username, how a chain is chosen, weights and how to choose them, every hopper.json setting, every column on the Hash Hopper page, what to expect and common questions.
 
 ## Release notes

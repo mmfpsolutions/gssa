@@ -274,4 +274,26 @@ sudo docker compose -f /data/docker-compose/docker-compose.yml up -d mim
 
 ## Installing MIM as an App (v3.3.0+)
 
-MIM can be added to a phone's home screen or a desktop, where it opens in its own window. On iPhone and iPad: Safari, Share, **Add to Home Screen**. This works over a plain `http://` address. In desktop or Android Chrome the one-click install button needs MIM to be served over HTTPS (a reverse proxy, or `tailscale serve`). It is the same MIM either way and still needs your servers to be reachable.
+MIM can be added to a phone's home screen, or installed on a desktop, where it opens in its own window with its own icon and no browser address bar. Nothing comes from an app store and there is nothing to set up in MIM.
+
+**iPhone and iPad**
+
+1. Open MIM in Safari.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Tap **Add**.
+
+This works over a plain `http://` address, such as `http://192.168.1.50:3001`.
+
+**Android**
+
+1. Open MIM in Chrome.
+2. Tap the three-dot menu, then **Add to Home screen** (some versions of Chrome say **Install app**).
+3. Tap **Install**.
+
+Chrome offers **Install** only when MIM is served over HTTPS (a reverse proxy, or `tailscale serve`). Over a plain `http://` address Chrome adds a shortcut instead, which opens MIM in an ordinary browser tab.
+
+**Desktop**
+
+In Chrome or Edge, use the install icon in the address bar. This also needs HTTPS.
+
+It is the same MIM either way. It shows live data, so the phone still has to reach the server: on your own network, or from outside over a VPN such as [Tailscale](../tailscale-install.md).

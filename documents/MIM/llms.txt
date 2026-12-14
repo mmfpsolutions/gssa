@@ -42,12 +42,13 @@ MIM is set up and changed from its web UI. The JSON files are where the web UI s
 - OS updates use apt. MIM lists what is pending and installs only what the user ticks. It never installs or reboots by itself.
 - Host Monitoring, notifications and scheduled OS update checks need a license. Host Monitoring decides what raises an alert (a host that stops answering on SSH, a host that reboots, new OS updates); the Notifications page decides where an alert goes (email, Telegram, Discord or a webhook).
 - Host Monitoring has three separate checks, each turned on per host: SSH check (is it answering now), OS updates, and Reboots (3.7.0, has it booted again since the last check). A short freeze or a quick reboot can pass the SSH check unnoticed; Reboots is the check that catches it, and marks each reboot clean, unplanned or unknown.
+- MIM can be installed as an app on a phone's home screen (iPhone, iPad and Android) or a desktop (3.3.0+). There is no app-store app. The steps, and what needs HTTPS, are under "Installing MIM as an App" in the User Guide.
 - MIM is not the mining pool and not the miner dashboard. It does not mine, hold coins or talk to miners.
 
 ## Guides
 
 - [Troubleshooting Guide](https://get.mmfpsolutions.io/documents/MIM/mim-troubleshooting-guide.md): Symptoms and what they mean: MIM won't start or its pages are blocked, a server that won't connect, settings that seem to do nothing, product install, update and uninstall problems, OS update problems, alerts that don't arrive, and what the Monitoring page's messages mean. Read this first for any problem.
-- [User Guide](https://get.mmfpsolutions.io/documents/MIM/mim-user-guide.md): What MIM is and what each page does: Containers, Server, Performance, Products, OS Updates, Monitoring, Notifications. Installing a coin node step by step, the table of coin nodes with their stratum ports and which run on ARM, what each product button does, where products live on the server, and how to update MIM. Read this for any "how do I" question.
+- [User Guide](https://get.mmfpsolutions.io/documents/MIM/mim-user-guide.md): What MIM is and what each page does: Containers, Server, Performance, Products, OS Updates, Monitoring, Notifications. Installing a coin node step by step, the table of coin nodes with their stratum ports and which run on ARM, what each product button does, where products live on the server, how to update MIM, and installing MIM as an app on iPhone and Android. Read this for any "how do I" question.
 - [Configuration Guide](https://get.mmfpsolutions.io/documents/MIM/mim-config-guide.md): Every setting: the config files and when a change takes effect, server entries and SSH authentication, what the SSH user needs, general settings, the update check, logging, Host Monitoring (monitoring.json), notifications (notifications.json) with channels, events and the webhook format, validation, licensing and a multi-server example.
 
 ## Release notes

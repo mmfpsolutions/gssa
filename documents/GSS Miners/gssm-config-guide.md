@@ -637,6 +637,34 @@ The MMFP installer's compose file sets `TZ=America/New_York`. Change it if that 
 
 ---
 
+## Installing GSS Miners as an App
+
+GSS Miners can be added to a phone's home screen, or installed on a desktop, where it opens in its own window with its own icon and no browser address bar. Nothing comes from an app store and there is nothing to set up in GSS Miners.
+
+**iPhone and iPad**
+
+1. Open GSS Miners in Safari.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Tap **Add**.
+
+This works over a plain `http://` address, such as `http://192.168.1.50:3000`.
+
+**Android**
+
+1. Open GSS Miners in Chrome.
+2. Tap the three-dot menu, then **Add to Home screen** (some versions of Chrome say **Install app**).
+3. Tap **Install**.
+
+Chrome offers **Install** only when GSS Miners is served over HTTPS (a reverse proxy, or `tailscale serve`). Over a plain `http://` address Chrome adds a shortcut instead, which opens GSS Miners in an ordinary browser tab.
+
+**Desktop**
+
+In Chrome or Edge, use the install icon in the address bar. This also needs HTTPS.
+
+It is the same GSS Miners either way. It shows live data, so the phone still has to reach the server: on your own network, or from outside over a VPN such as [Tailscale](../tailscale-install.md).
+
+---
+
 ## Licensing
 
 GSSM monitors miners, pools and nodes on every license. Notifications, Historicals, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. Tiers and prices: https://www.mmfpsolutions.io/pricing.html
