@@ -2,7 +2,7 @@
 
 What the Hash Hopper is, how to set it up, what every setting does, and what to expect when it runs.
 
-*Current for GoSlimStratum 6.0.0. The Hash Hopper is new in 6.0.0.*
+*Current for GoSlimStratum 7.0.0. The Hash Hopper is new in 6.0.0.*
 
 See also the [Coin Configuration Guide](gss-coin-config-guide.md), the [Global Configuration Guide](gss-global-config-guide.md) and the [Troubleshooting Guide](gss-troubleshooting-guide.md).
 

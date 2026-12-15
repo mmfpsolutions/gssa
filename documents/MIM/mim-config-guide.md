@@ -1,8 +1,8 @@
 # MIM Configuration Guide
 
-Reference for every setting in MIM (Mining Infrastructure Manager): the servers it manages, its global settings, Host Monitoring and notifications.
+Reference for every setting in MIM (Mining Infrastructure Manager): the servers it manages, its global settings, themes, Host Monitoring and notifications.
 
-*Current for MIM 3.7.2.*
+*Current for MIM 4.0.0.*
 
 See also the [User Guide](mim-user-guide.md) (what each page does, installing products) and the [Troubleshooting Guide](mim-troubleshooting-guide.md).
 
@@ -17,7 +17,7 @@ MIM keeps its configuration as JSON files in one config folder.
 
 | File | Holds | Changed on |
 |-----|-----|-----|
-| `servers.json` | The servers MIM manages and the global settings (timeouts, logging, update check) | **Config** page |
+| `servers.json` | The servers MIM manages and the global settings (timeouts, the theme, logging, update check) | **Config** page |
 | `monitoring.json` | Host Monitoring: which hosts are watched and how (v3.5.0+) | **Config** page, Host Monitoring section |
 | `notifications.json` | Where alerts go: channels, events, rate limiting (v3.5.0+) | **Notifications** page |
 
@@ -30,6 +30,7 @@ MIM also writes these files itself. Don't edit them unless a guide tells you to:
 | `host-boot-state.json` | Each host's boot ID and its last 10 reboots (v3.7.0+) |
 | `instance_id.json` | A short ID for this MIM install (v3.7.1+) |
 | `mmfp_license.dat` | Your license, installed from the License page |
+| `user-themes/` | A folder, not a file: the themes you made on the Your Themes page, one folder for each (v4.0.0+) |
 
 **Where the folder is.** Inside the MIM container it is `/app/config`. On a server set up with the [CLI installer](../../cli-installer.md), that folder is `/data/mim/config` on the host.
 
@@ -46,10 +47,12 @@ MIM looks for `servers.json` in two places, in this order, and keeps the other f
 |-----|-----|
 | A server added, edited or deleted on the Config page | At once. It is saved when you click **Save** in the server form. |
 | General Settings and Logging | When you click **Save Settings**. The log level and file logging apply at once; `ssh_timeout` applies to the next connection. |
+| The theme (**Background**, v4.0.0+) | When you click **Save Settings**. It shows on the next page you open. **Use** on the Your Themes page applies a theme at once. |
 | Host Monitoring | When you click **Save Settings**. The checks pick it up at once. |
 | Notifications page | When you click **Save Settings**. |
 | `servers.json` edited by hand | Click **Reload from Disk** on the Config page, or restart MIM. |
 | `monitoring.json` or `notifications.json` edited by hand | Restart MIM. They are read at startup. |
+| The `user-themes` folder restored from a backup or copied in | Restart MIM. It is read at startup. |
 | The update check (`settings.updates`) | Restart MIM. |
 | A license installed or deleted | Restart MIM. |
 
@@ -60,7 +63,7 @@ MIM looks for `servers.json` in two places, in this order, and keeps the other f
 Two top-level sections:
 
 - **`servers`**: each physical server (or VM) MIM connects to and manages.
-- **`settings`**: global settings: timeouts, logging and the update check.
+- **`settings`**: global settings: timeouts, the theme, logging and the update check.
 
 ### Example
 
@@ -83,6 +86,7 @@ Two top-level sections:
         "ssh_timeout": 30,
         "docker_timeout": 30,
         "refresh_interval": 60,
+        "background": "image-hex",
         "logging": {
             "level": "INFO",
             "log_to_file": false,
@@ -179,6 +183,8 @@ Older files have a `"docker_host": "ssh://user@host"` line on each server. MIM h
 
 Global settings, under `settings` in `servers.json`. On the Config page they are the **General Settings** and **Logging** sections.
 
+From v4.0.0, **Save Settings** changes only the settings the Config page shows. Anything else under `settings`, such as the `updates` block, is left as it is in the file.
+
 ### General Settings
 
 | Field | Default | Description |
@@ -186,6 +192,7 @@ Global settings, under `settings` in `servers.json`. On the Config page they are
 | `ssh_timeout` | `30` | Seconds MIM waits for an SSH connection and login to a server before giving up. From v3.6.0 this also covers a server that accepts the connection and then stops responding. It does not limit how long a command may run once connected. Raise it for slow or distant servers. |
 | `docker_timeout` | `30` | **Not used by MIM 3.7.0.** The value is kept in the file and shown on the Config page (Docker Timeout), but changing it has no effect. Docker commands run over the SSH connection. |
 | `refresh_interval` | `60` | **Not used by MIM 3.7.0.** The value is kept in the file and shown on the Config page (Refresh Interval), but changing it has no effect. Pages load their data when you open them and when you press **Refresh**; the Monitoring page refreshes itself every 10 seconds. |
+| `background` | not set | The theme (v4.0.0+): **Background** on the Config page. `"none"` or no line at all is MIM's own look. See [Themes](#themes-v400). |
 
 ### Update Check (v3.1.2+)
 
@@ -204,7 +211,79 @@ This block is not on the Config page. To turn the check off, add it to `settings
 }
 ```
 
-If the block is missing, the check is on. MIM does not add the block to your file.
+If the block is missing, the check is on. MIM may write the block into your file itself, with `"enabled": true` and the default `url` (when it rewrites the file to encrypt a password, for example). That changes nothing: to turn the check off, set `enabled` to `false` in the block that is there.
+
+> **Before v4.0.0, Save Settings on the Config page removed this block,** which turned the check back on at the next restart. If you turned the check off on an earlier version, look at the block after upgrading: if it is gone, or says `"enabled": true`, set it to `false` again and restart MIM. From v4.0.0 a Save leaves it as it is.
+
+---
+
+## Themes (v4.0.0+)
+
+A theme is a picture behind MIM's pages with its own colours on every page. It is chosen on the Config page with **Background**, under General Settings, and saved with **Save Settings**. It shows on the next page you open, with no restart.
+
+| Background | `background` |
+|---|---|
+| None (MIM's own look) | `"none"`, or no `background` line |
+| Violet Nebula | `"image-nebula"` |
+| Northern Lights | `"image-aurora"` |
+| Ember Silk | `"image-flow"` |
+| Hashgrid | `"image-hex"` |
+| Spiral Galaxy | `"image-galaxy"` |
+| Cosmic Cloud | `"image-cosmic"` |
+| One of your own | `"image-user-<id>"`. Set it from the Your Themes page or the Background list, not by hand. |
+
+The six themes come with MIM and are available to everyone, with or without a license.
+
+- **What a theme colours:** the page and the cards, the page title, the tabs, links, card titles, card borders and text.
+- **What it never colours:** status colours (red, green, amber), badges, action buttons and chart lines. A status looks the same in every theme. The terminal keeps its own colours.
+- **A new install starts on Hashgrid.** An install upgraded from an earlier version has no `background` line and keeps MIM's own look until you choose a theme.
+- **A value this version does not have** shows MIM's own colours and no picture, and the Background list keeps the value until you choose something else. It is listed as **Theme not in this version** (a theme from a newer MIM) or **Your theme (not available)** (one of your own that has been deleted, or that needs a license MIM does not have).
+- **Going back to 3.7.x** shows MIM's own look. The `background` line is removed from `servers.json` the first time you save a setting or change a server there.
+
+---
+
+## Your Themes (v4.0.0+)
+
+*Its own page, **Your Themes**, opened from the link under the Background field on the Config page.*
+
+A theme of your own is your picture behind MIM's pages and your colours on every page. You can keep up to five, beside the six that come with MIM. Everything is done on the Your Themes page; there is nothing to edit by hand.
+
+> [!IMPORTANT]
+> Your own themes need a MIM license. Without one the Your Themes page shows a "License required" notice. The six themes that come with MIM need no license.
+
+**Making one.** Choose **+ Add Theme**, give it a name and pick three colours. A picture is optional: without one the theme is colours only. While you edit, the page itself is the preview, and nothing is saved until you choose **Add Theme** or **Save Theme**.
+
+| Colour | What it colours |
+|---|---|
+| Main | The page title, card borders, tabs and links |
+| Second | Section titles, and the end of the page title's colour fade |
+| Third | Section titles |
+
+MIM works out the page, card and text colours from the main colour. **Advanced** shows them and lets you set any of them yourself.
+
+**Using one.** A saved theme is not in use until you choose **Use** in the list, or pick it under **Background** on the Config page, where your themes are listed under **Your Themes**. **Use** applies it at once.
+
+**The picture.**
+
+- A JPEG, PNG or WebP. Dark pictures work best.
+- The limits are 2560 pixels a side and 2 MB. Your browser makes a larger photo fit before it is sent, and MIM keeps its own copy as a JPEG, without the photo's location data.
+- **Colours from the picture** fills in the three colours from the picture.
+- **Dimming** (10% to 80%, default 30%) is how much the picture is darkened so text stays readable.
+- **Keep in view** is the part of the picture that stays in view when a narrow screen crops it.
+
+**What MIM checks.**
+
+- Text that would be too faint on a card is lightened for you, and the editor says so.
+- A light page or card colour is not accepted. Status colours, badges and charts are drawn for a dark page.
+- You are warned, but not stopped, when tabs and links would be green or orange, or titles red, because MIM uses those colours for a container's or a host's state.
+- Status colours (red, green, amber), badges, action buttons and chart lines are the same in every theme, yours included.
+- A name can be up to 40 characters, and cannot be the name of another of your themes or of a theme that comes with MIM.
+
+**Deleting.** **Delete** removes a theme and its picture, which frees a place when you have five. Deleting the theme you are using puts the pages back on MIM's own colours; the confirmation says so first.
+
+**Where they are kept.** In the `user-themes` folder next to `servers.json`, one folder for each theme. A backup of the config folder includes them. Without a license MIM shows its own colours and leaves your themes where they are, so they are back when the license is.
+
+**Going back to an earlier version** with one of your themes chosen shows MIM's own colours. The themes stay in their folder and are back when you upgrade again.
 
 ---
 
@@ -573,6 +652,8 @@ MIM checks `servers.json` at startup and when it is reloaded. It will not start 
 
 MIM logs the reason and exits. Check the container's startup log for the setting it names.
 
+From v4.0.0 the same checks run before the Config page saves a change. A change that would leave the file unusable, such as deleting the only server, is refused and the file is left as it was.
+
 MIM makes these changes to the file by itself on load:
 
 - **ID generation:** a server without an `id` is given one.
@@ -587,7 +668,7 @@ Settings are checked when you save on the web pages, and a value out of range is
 
 ## Licensing
 
-MIM runs without a license on the free tier, which manages a limited number of servers. A license raises the limit and unlocks notifications, Host Monitoring and scheduled OS update checks.
+MIM runs without a license on the free tier, which manages a limited number of servers. A license raises the limit and unlocks notifications, Host Monitoring, scheduled OS update checks and themes of your own (v4.0.0+). The six themes that come with MIM need no license.
 
 - Tiers and limits: https://www.mmfpsolutions.io/pricing.html
 - Only **enabled** servers count toward the limit.

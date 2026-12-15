@@ -41,6 +41,7 @@ __COIN_CONFIG__
     "host": "0.0.0.0",
     "port": 3003,
     "api_base_url": "/api/v1",
+    "animated_background": "image-hex",
     "block_explorer_urls": {
       "DGB": "https://chainz.cryptoid.info/dgb/block.dws?{hash}",
       "BTC": "https://chainz.cryptoid.info/btc/block.dws?{hash}",

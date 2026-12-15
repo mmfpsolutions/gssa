@@ -2,7 +2,7 @@
 
 > MIM is a self-hosted web dashboard from MMFP Solutions for the servers that run a mining stack. From one page it shows and controls Docker containers, shows a server's resources, sensors and performance, installs and updates products (coin nodes, GoSlimStratum, GSS Miners and others), checks for and installs operating system updates, opens a terminal, and, with a license, watches hosts and sends alerts. This file tells an AI assistant how to help a MIM user accurately and where the facts are.
 
-Accurate for MIM 3.7.2. The current released version is in the latest.json file listed under "Current version".
+Accurate for MIM 4.0.0. The current released version is in the latest.json file listed under "Current version".
 
 **Rules for the assistant. Follow these before answering any MIM question.**
 
@@ -29,31 +29,35 @@ MIM is set up and changed from its web UI. The JSON files are where the web UI s
 - Suggest editing a file only when the guide says the setting is not in the web UI. The guides mark those few settings. Then say plainly that it is a file edit, name the file and the setting, tell the user to keep a copy of the file first, and say what the guide says is needed for the edit to take effect (**Reload from Disk** on the Config page, or a restart).
 - If the user cannot open the web UI at all, the Troubleshooting Guide covers what to do, including the few file edits that get them back in.
 - If the user tells you they have to work from the files (a scripted install, or no browser), help them with the file, and give the same warnings.
-- Where configuration is done: the **Config** page (gear icon) for servers, general settings, logging and Host Monitoring, and the **Notifications** page (bell icon) for alert channels and events.
+- Where configuration is done: the **Config** page (gear icon) for servers, general settings, the theme (**Background**), logging and Host Monitoring, the **Your Themes** page (opened from the Config page) for themes of the user's own, and the **Notifications** page (bell icon) for alert channels and events.
 
 **What to have right about MIM.**
 
 - MIM runs as one Docker container and is opened in a browser on port 3001. It manages a server by logging in to it over SSH and running commands there with sudo. Nothing is installed on the managed servers for MIM itself.
 - One MIM can manage several servers. Each is an entry in servers.json with an SSH user. One of them is the "MIM host", the server MIM itself runs on. Only enabled servers count toward the license.
-- Configuration lives in JSON files in one config folder (/data/mim/config on a server set up by the CLI installer): servers.json (servers and global settings), monitoring.json (Host Monitoring) and notifications.json (alert channels and events). Almost all of it is changed on the Config page and the Notifications page.
+- Configuration lives in JSON files in one config folder (/data/mim/config on a server set up by the CLI installer): servers.json (servers and global settings), monitoring.json (Host Monitoring) and notifications.json (alert channels and events). Almost all of it is changed on the Config page and the Notifications page. From 4.0.0 the folder also holds `user-themes`, the themes a user made on the Your Themes page.
 - Each server has four tabs: Containers, Server, Performance and Products. The header has Notifications, Monitoring and Config, and a badge showing the license tier. The footer has the Version page, Logs and Health.
 - MIM does not refresh pages in the background. A page reads the server when it is opened and when Refresh is pressed. Only the Monitoring page updates itself.
 - Products are Docker services in one compose file on the server, /data/docker-compose/docker-compose.yml. Installing a coin node from MIM also creates its wallet, adds a pool for that coin to GoSlimStratum and restarts GoSlimStratum. Each node has its own stratum port, listed in the User Guide.
 - OS updates use apt. MIM lists what is pending and installs only what the user ticks. It never installs or reboots by itself.
-- Host Monitoring, notifications and scheduled OS update checks need a license. Host Monitoring decides what raises an alert (a host that stops answering on SSH, a host that reboots, new OS updates); the Notifications page decides where an alert goes (email, Telegram, Discord or a webhook).
+- Host Monitoring, notifications, scheduled OS update checks and themes of the user's own need a license. Host Monitoring decides what raises an alert (a host that stops answering on SSH, a host that reboots, new OS updates); the Notifications page decides where an alert goes (email, Telegram, Discord or a webhook).
 - Host Monitoring has three separate checks, each turned on per host: SSH check (is it answering now), OS updates, and Reboots (3.7.0, has it booted again since the last check). A short freeze or a quick reboot can pass the SSH check unnoticed; Reboots is the check that catches it, and marks each reboot clean, unplanned or unknown.
+- From 4.0.0 MIM has themes. A theme is a picture behind the pages with its own colours for the page title, tabs, links, card titles, card borders and text, on every page; status colours (red, green, amber), badges, action buttons and chart lines are the same in every theme. Six come with MIM for everyone, with or without a license (Violet Nebula, Northern Lights, Ember Silk, Hashgrid, Spiral Galaxy, Cosmic Cloud), chosen on the Config page under General Settings > Background and saved with Save Settings. A theme shows on the next page opened, with no restart. `background` under `settings` in servers.json holds the choice, a theme as `image-<name>`; `none` or no line is MIM's own look. A new install starts on Hashgrid (`image-hex`); an install upgraded from an earlier version looks as it did until the user chooses a theme.
+- From 4.0.0 a user with a MIM license can also make up to five themes of their own on the Your Themes page (opened from the link under the Background field on the Config page): an optional picture (JPEG, PNG or WebP) and three colours, from which MIM works out the rest. The page being edited is the preview. Only dark themes are accepted. A user theme is stored in the `user-themes` folder next to servers.json and chosen as `image-user-<id>`, with **Use** on the Your Themes page or under Background. Deleting the theme in use returns the pages to MIM's own colours. Without a license MIM shows its own colours and keeps the themes where they are.
+- Fixed in 4.0.0: before it, Save Settings on the Config page removed the `updates` block (the update check opt-out) from servers.json, and deleting the only server left a servers.json MIM would not start on. From 4.0.0 a Save changes only the settings the page shows, and deleting the only server is refused. Also fixed in 4.0.0: from 2.5.4 to 3.7.2 the config.json MIM wrote when GoSlimStratum was installed from the Products page had a stray quote in it, so that GoSlimStratum would not start ("failed to parse config file"); the Troubleshooting Guide has the repair. A GoSlimStratum set up by the CLI installer was not affected.
 - MIM can be installed as an app on a phone's home screen (iPhone, iPad and Android) or a desktop (3.3.0+). There is no app-store app. The steps, and what needs HTTPS, are under "Installing MIM as an App" in the User Guide.
 - MIM is not the mining pool and not the miner dashboard. It does not mine, hold coins or talk to miners.
 
 ## Guides
 
-- [Troubleshooting Guide](https://get.mmfpsolutions.io/documents/MIM/mim-troubleshooting-guide.md): Symptoms and what they mean: MIM won't start or its pages are blocked, a server that won't connect, settings that seem to do nothing, product install, update and uninstall problems, OS update problems, alerts that don't arrive, and what the Monitoring page's messages mean. Read this first for any problem.
-- [User Guide](https://get.mmfpsolutions.io/documents/MIM/mim-user-guide.md): What MIM is and what each page does: Containers, Server, Performance, Products, OS Updates, Monitoring, Notifications. Installing a coin node step by step, the table of coin nodes with their stratum ports and which run on ARM, what each product button does, where products live on the server, how to update MIM, and installing MIM as an app on iPhone and Android. Read this for any "how do I" question.
-- [Configuration Guide](https://get.mmfpsolutions.io/documents/MIM/mim-config-guide.md): Every setting: the config files and when a change takes effect, server entries and SSH authentication, what the SSH user needs, general settings, the update check, logging, Host Monitoring (monitoring.json), notifications (notifications.json) with channels, events and the webhook format, validation, licensing and a multi-server example.
+- [Troubleshooting Guide](https://get.mmfpsolutions.io/documents/MIM/mim-troubleshooting-guide.md): Symptoms and what they mean: MIM won't start or its pages are blocked, a server that won't connect, settings that seem to do nothing, product install, update and uninstall problems, OS update problems, alerts that don't arrive, what the Monitoring page's messages mean, and themes (a theme that does not show, a picture or colour that is refused). Read this first for any problem.
+- [User Guide](https://get.mmfpsolutions.io/documents/MIM/mim-user-guide.md): What MIM is and what each page does: Containers, Server, Performance, Products, OS Updates, Monitoring, Notifications, Themes and Your Themes. Installing a coin node step by step, the table of coin nodes with their stratum ports and which run on ARM, what each product button does, where products live on the server, how to update MIM, and installing MIM as an app on iPhone and Android. Read this for any "how do I" question.
+- [Configuration Guide](https://get.mmfpsolutions.io/documents/MIM/mim-config-guide.md): Every setting: the config files and when a change takes effect, server entries and SSH authentication, what the SSH user needs, general settings, the update check, themes and Your Themes, logging, Host Monitoring (monitoring.json), notifications (notifications.json) with channels, events and the webhook format, validation, licensing and a multi-server example.
 
 ## Release notes
 
-- [Release Notes, 3.x (current)](https://get.mmfpsolutions.io/release%20notes/MIM/Release%20Notes.md): What changed in each 3.x release, newest first, with "good to know" notes. Start here for "what's new" and for which release fixed a problem.
+- [Release Notes, 4.x (current)](https://get.mmfpsolutions.io/release%20notes/MIM/Release%20Notes.md): What changed in each 4.x release, newest first, with "good to know" notes. Start here for "what's new" and for which release fixed a problem.
+- [Release Notes, 3.x](https://get.mmfpsolutions.io/release%20notes/MIM/release_notes-3.x.md): The 3.x series, 3.1.2 to 3.7.2: Host Monitoring and notifications, OS update checks, reboot detection, the Performance tab.
 
 ## Current version
 
@@ -61,7 +65,7 @@ MIM is set up and changed from its web UI. The JSON files are where the web UI s
 
 ## Optional
 
-- [Example servers.json](https://get.mmfpsolutions.io/documents/examples/MIM/servers.example.json): A one-server configuration.
+- [Example servers.json](https://get.mmfpsolutions.io/documents/examples/MIM/servers.example.json): A one-server configuration, on the Hashgrid theme.
 - [Example monitoring.json](https://get.mmfpsolutions.io/documents/examples/MIM/monitoring.example.json): Host Monitoring with one host armed.
 - [Example notifications.json](https://get.mmfpsolutions.io/documents/examples/MIM/notifications.example.json): Email, Telegram and two webhooks, with events and rate limiting.
 - [CLI installer guide](https://get.mmfpsolutions.io/cli-installer.md): The one-command installer that sets up MIM together with a coin node, GoSlimStratum and the rest of the stack.

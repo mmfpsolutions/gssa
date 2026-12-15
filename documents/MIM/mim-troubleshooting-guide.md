@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Many of them are not faults: they are a setting, a design choice, or something fixed in a later release.
 
-*Current for MIM 3.7.2.*
+*Current for MIM 4.0.0.*
 
 See also the [User Guide](mim-user-guide.md) and the [Configuration Guide](mim-config-guide.md).
 
@@ -33,6 +33,16 @@ MIM refuses to start when `servers.json` fails its checks. Read the log (`sudo d
 | `either ssh_password or ssh_key_path is required` | That server has neither a password nor a key. |
 
 Fix the file (`/data/mim/config/servers.json` on a server set up by the CLI installer) and start MIM again.
+
+### MIM would not start after I deleted my only server (before v4.0.0)
+
+Before v4.0.0, deleting the only server on the Config page showed a failure but had already removed the server from `servers.json`. The next time MIM started it stopped with `no servers configured`.
+
+To recover, put a server back in `servers.json` by hand (the Example in the Configuration Guide shows an entry; leave `id` out and MIM creates one), or restore the file from a backup, then start MIM. Update to v4.0.0 or later so it cannot happen again.
+
+### Deleting a server fails with "Failed"
+
+From v4.0.0, MIM refuses to delete the only server, because it will not start without one. The server and the file are left as they were. To replace your only server, add the new one first, then delete the old one.
 
 ### "Server Limit Exceeded" covers every page
 
@@ -87,6 +97,10 @@ A server that accepted the connection and then stopped responding could leave MI
 
 Neither is used by MIM 3.7.0. They are kept on the Config page and in `servers.json`, but nothing reads them. Pages load when you open them and when you press Refresh; the Monitoring page updates itself every 10 seconds.
 
+### The update check came back on after I turned it off (before v4.0.0)
+
+Before v4.0.0, **Save Settings** on the Config page removed the `updates` block from `servers.json`, so the check was on again after the next restart. From v4.0.0 a Save leaves the block as it is. After updating, look at the block in `servers.json`: if it is gone, or says `"enabled": true`, set it to `false` again (see "Update Check" in the Configuration Guide), then restart MIM.
+
 ### I edited `monitoring.json` or `notifications.json` and nothing changed
 
 Those two files are read when MIM starts. Restart MIM after editing them by hand. (`servers.json` is different: **Reload from Disk** on the Config page re-reads it.) Changing these settings in the web UI needs no restart.
@@ -105,7 +119,7 @@ They moved in 3.6.1, from the Notifications page to the **Config** page, in a se
 
 ### I installed a license and nothing unlocked
 
-Restart MIM. A license that is installed or deleted takes full effect only after a restart.
+Restart MIM. A license that is installed or deleted takes full effect only after a restart. This includes the Your Themes page and a theme of your own that was chosen before.
 
 ---
 
@@ -148,6 +162,12 @@ Bitcoin II, Bitcoin Silver and Fractal Bitcoin run on Intel/AMD (AMD64) servers 
 ### GoSlimStratum won't start after I installed a coin node
 
 Your GoSlimStratum is older than that coin's support. Bitcoin Cash II and Bitcoin Silver need GoSlimStratum 5.4.0 or later, WojakCoin 5.5.4, Fractal Bitcoin 5.5.5. An older GoSlimStratum does not know the coin and refuses to start once it is in its configuration. Update GoSlimStratum (the **Update** button on its row) and it will start.
+
+### GoSlimStratum won't start right after I installed it from MIM (before v4.0.0)
+
+From v2.5.4 to v3.7.2, the configuration file MIM wrote for a new GoSlimStratum had a stray quote in it, and GoSlimStratum could not read the file. Its log says `failed to parse config file`. A GoSlimStratum set up by the CLI installer was not affected.
+
+Update MIM to v4.0.0 or later before installing GoSlimStratum from it. If one is already installed and will not start, open `/data/goslimstratum/config/config.json` on that server, find the line that begins `""zmq_block_notify"`, remove one of the two quotes at its start, and start GoSlimStratum again.
 
 ### Miners on my other coins disconnected when I installed or removed a node
 
@@ -378,6 +398,58 @@ The way watched hosts are stored changed in 3.6.0. After rolling back to 3.5.x, 
 - **The event is off by default.** Tick **MIM shutting down** under Events on the Notifications page and choose a channel.
 - **MIM can only send it when it is stopped in an orderly way** (stopped, restarted or updated). A power cut or a crash gives it no chance.
 - MIM sends the alert in the first few seconds of shutting down, which fits inside Docker's default 10 seconds. New installs allow 120 seconds as headroom; on an install made before 3.5.0 you can add `stop_grace_period: 120s` to the `mim` service in `docker-compose.yml`.
+
+---
+
+## Themes (v4.0.0+)
+
+### I chose a theme and the page did not change
+
+A theme shows on the next page you open, not on the page you chose it on. Check that you clicked **Save Settings** after picking it under **Background**, then open any other page. If you set `background` in `servers.json` by hand, click **Reload from Disk** on the Config page or restart MIM.
+
+### The Your Themes page says "License required"
+
+Themes of your own need a MIM license. See https://www.mmfpsolutions.io/pricing.html. The six themes that come with MIM need none: choose one on the Config page under **General Settings > Background**.
+
+### MIM went back to its own colours, or Background shows "Your theme (not available)"
+
+The theme that was chosen is one of your own and MIM cannot use it now. The usual causes:
+
+- **There is no valid license.** The Your Themes page will say "License required". Your themes are still in their folder, and the choice is kept. Once a license is installed and MIM has restarted, the theme is back without choosing it again.
+- **The theme was deleted,** or its folder is missing from `user-themes` in the config folder (after restoring an older backup, for example). Choose another under **Background** and save.
+
+While the list shows **Your theme (not available)**, saving the Config page for another reason does not change the choice.
+
+### Background shows "Theme not in this version"
+
+`background` in `servers.json` names a theme this MIM does not have: one from a newer MIM, or a mistyped value. MIM shows its own colours and keeps the value. Choose a theme from the list and click **Save Settings**, or update MIM.
+
+### Add Theme is greyed out
+
+You have five themes, which is the limit. Delete one to add another.
+
+### My picture was refused
+
+| Message | Meaning |
+|-----|-----|
+| `That file is not a picture this browser can read` | Your browser could not open the file. Use a JPEG, PNG or WebP. |
+| `That picture could not be made small enough` | Your browser shrinks a large photo before sending it, and this one stayed over the limit. Crop it or save it smaller first. |
+| `The picture is too large. The limit is 2 MB.` or `The picture can be up to 2560 pixels on its longest side.` | The limits for a stored picture. Your browser normally makes a photo fit before it is sent. |
+| `The picture must be a JPEG.` | MIM stores pictures as JPEG, and the page converts a PNG or WebP for you. You will only see this if a picture is sent to MIM some other way. |
+
+### A colour was refused, or my text colour changed
+
+- **"The background and card colours must be dark."** MIM's status colours, badges and charts are drawn for a dark page, so a light page or card colour is not accepted. Pick a darker one, or use **Back to worked-out values** under Advanced.
+- **"Text was lightened so it stays readable on the cards."** Not an error. The text colour you set was too faint against the cards, so MIM uses a lighter one.
+- **"Tabs and links will be green…", "…orange…" or "Titles will look red…"** These are warnings. You can save anyway; MIM uses those colours for running, warning and stopped, so the theme may be harder to read at a glance.
+
+### Text is hard to read over my picture
+
+Raise **Dimming** for the theme on the Your Themes page (it goes up to 80%), or use a darker picture. **Keep in view** changes which part of the picture a narrow screen shows, which can move a bright area out from behind the text.
+
+### I restored my config folder and my themes are missing
+
+MIM reads the `user-themes` folder when it starts. Restart MIM after restoring or copying the folder. No more than five themes are used.
 
 ---
 

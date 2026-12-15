@@ -2,7 +2,7 @@
 
 Complete reference for the global configuration settings in GoSlimStratum (GSS).
 
-*Current for GoSlimStratum 6.0.0.*
+*Current for GoSlimStratum 7.0.0.*
 
 ---
 
@@ -16,11 +16,13 @@ GoSlimStratum keeps its configuration in a few JSON files in its config director
 - **`coins.json`** — Optional. Defines extra SHA256d coins that are not built in. See the [Coin Configuration Guide](gss-coin-config-guide.md).
 - **`hopper.json`** — Optional (v6.0.0+). The Hash Hopper's settings. See the [Hash Hopper Guide](gss-hash-hopper-guide.md).
 
+Beside those files the config directory can hold a **`user-themes`** folder (v7.0.0+): the themes you make yourself, one folder for each, with its colours and its picture. It is created with your first theme. See [Your Themes](#your-themes---as-of-version-700).
+
 This guide covers the global sections of `config.json` and the full `notifications.json`. For per-coin configuration settings, see the [Coin Configuration Guide](gss-coin-config-guide.md). If something isn't working as expected, see the [Troubleshooting Guide](gss-troubleshooting-guide.md).
 
 > **Note:** Most configuration changes require a restart of GoSlimStratum to take effect. It is recommended to use the WebUI for edits where possible.
 >
-> These apply as soon as you save them on the Global Config page, with no restart: **Animated Background**, **Default Pool**, and **Show Coin Price and Value**. Log levels changed on the **Log Stream** page also apply at once; log levels changed on the Global Config page apply at the next restart.
+> These apply as soon as you save them on the Global Config page, with no restart: **Background** (called Animated Background before v7.0.0), **Default Pool**, and **Show Coin Price and Value**. Log levels changed on the **Log Stream** page also apply at once; log levels changed on the Global Config page apply at the next restart.
 
 ---
 
@@ -71,7 +73,7 @@ This guide covers the global sections of `config.json` and the full `notificatio
         "host": "0.0.0.0",
         "port": 3003,
         "api_base_url": "/api/v1",
-        "animated_background": "hash-drift",
+        "animated_background": "image-hex",
         "default_coin": "",
         "block_explorer_urls": {
             "DGB": "https://chainz.cryptoid.info/dgb/block.dws?{hash}",
@@ -269,7 +271,7 @@ Controls the built-in web dashboard served by GSS.
 | `host` | `"0.0.0.0"` | IP address to bind the web server to. `"0.0.0.0"` accepts connections on all interfaces. |
 | `port` | `3003` | Port the web dashboard is served on. |
 | `api_base_url` | `"/api/v1"` | URL the web frontend uses to fetch data from the HTTP API. Auto-rewritten to `/api/v1` at startup — the web UI proxies API calls through port 3003 to the backend on port 4004 internally. No need to configure an external URL. |
-| `animated_background` | `"hash-drift"` | The animation behind the dashboard: `"hash-drift"`, `"node-mesh"`, `"share-pulse"`, `"nonce-hunt"` or `"none"`. Applies on save, no restart. |
+| `animated_background` | `"hash-drift"` when the field is missing | **Background** on the Global Config page (called Animated Background before v7.0.0): what is drawn behind the dashboard. An animation (`"hash-drift"`, `"node-mesh"`, `"share-pulse"`, `"nonce-hunt"`), `"none"`, or from v7.0.0 a theme: one that comes with GoSlimStratum (`"image-nebula"`, `"image-aurora"`, `"image-flow"`, `"image-hex"`, `"image-galaxy"`, `"image-cosmic"`) or one of your own (`"image-user-<id>"`, set by the Your Themes page). It is one or the other, never both. The example config starts a new install on `"image-hex"`, the Hashgrid theme; an install whose config has no value keeps Hash Drift, so an upgrade does not change the look. Applies on save, on the next page you open, no restart. See [Themes](#themes---as-of-version-700). |
 | `default_coin` | `""` (automatic) | **Default Pool (v5.4.1+).** The coin pool the web UI opens on: a coin's key from the `coins` section, for example `"BTCS"`. Empty means automatic: DGB if it is loaded, otherwise the first loaded pool. If the chosen pool isn't loaded, the automatic choice is used until it is. From v6.0.0, `"@hopper"` opens the Hash Hopper page while the Hash Hopper is turned on. Applies on save, no restart. |
 
 ### Block Explorer URLs
@@ -322,6 +324,74 @@ Controls how often the web dashboard polls the API to update each section (in se
 | `network` | `30` | How often the network difficulty and block height refreshes. |
 
 > **Tip:** Lower refresh intervals give more real-time data but increase API load. The defaults are suitable for most setups.
+
+---
+
+## Themes - AS OF Version 7.0.0
+
+A theme is a picture behind the dashboard with its own colours on every page, the sign-in page included. On the Global Config page it is chosen with **Background**, under Web Server Settings, in the same list as the animations. It shows on the next page you open, with no restart.
+
+| Background | `animated_background` |
+|---|---|
+| Violet Nebula | `"image-nebula"` |
+| Northern Lights | `"image-aurora"` |
+| Ember Silk | `"image-flow"` |
+| Hashgrid | `"image-hex"` |
+| Spiral Galaxy | `"image-galaxy"` |
+| Cosmic Cloud | `"image-cosmic"` |
+
+These six come with GoSlimStratum and are available to everyone, with or without a license.
+
+- **What a theme colours:** the page and the cards, the dashboard title, the tabs, links, card titles, card borders and text.
+- **What it never colours:** status colours (red, green, amber), badges, action buttons, chart lines and each coin's own tab colour. A status looks the same in every theme.
+- **A theme or an animation, not both.** They are one setting. An animation, or Off (`"none"`), keeps the colours GoSlimStratum has always had.
+- **A new install starts on Hashgrid.** An install that never chose a background keeps the Hash Drift animation, so an upgrade does not change how the dashboard looks.
+- **A value this version does not have** (a theme from a newer version, or one of your own that has been deleted) shows GoSlimStratum's own colours and no picture. The Background list keeps the value until you choose something else.
+
+---
+
+## Your Themes - AS OF Version 7.0.0
+
+*A licensed feature. See [pricing](https://www.mmfpsolutions.io/pricing.html). It has its own page, **Your Themes**, opened from the Global Config page: the Your Themes card, or the link under the Background field.*
+
+A theme of your own is your picture behind the dashboard and your colours on every page, the sign-in page included. You can keep up to five, beside the six that come with GoSlimStratum. Everything is done on the Your Themes page; there is nothing to edit by hand.
+
+**Making one.** Choose **Add Theme**, give it a name and pick three colours. A picture is optional: without one the theme is colours only. While you edit, the page itself is the preview, and nothing is saved until you choose **Add Theme** or **Save Changes**. **Cancel** puts the page back.
+
+| Colour | What it colours |
+|---|---|
+| Main | Titles, card borders, tabs and links |
+| Second | Section titles, and the end of a title's colour fade |
+| Third | Section titles |
+
+GoSlimStratum works out the page, card, text and label colours from the main colour. **Advanced** shows them and lets you set any of them yourself; **Back to worked-out values** returns them.
+
+**Using one.** A saved theme is not in use until you choose **Use** in the list, or pick it under **Global Configuration > Web Server Settings > Background**, where your themes are listed under **Your Themes**. It shows on the next page you open.
+
+**The picture.**
+
+- A JPEG, PNG or WebP. Dark pictures work best.
+- The limits are 2560 pixels a side and 2 MB. Your browser makes a larger photo fit before it is sent, and GoSlimStratum keeps its own copy as a JPEG, without the photo's location data.
+- **Colours from the picture** fills in the three colours from the picture. A new theme does this by itself when you choose its first picture.
+- **Dimming** (10% to 80%, default 30%) is how much the picture is darkened so text stays readable. Raise it for a bright photo.
+- **Keep in view** is the part of the picture that stays in view when a narrow screen crops it.
+- **Remove picture** leaves a theme that is colours only.
+
+> **The sign-in page shows the theme too.** Anyone who can open your sign-in page can see the picture, so pick one you are happy to show there.
+
+**What GoSlimStratum checks.**
+
+- Text that would be too faint on a card is lightened for you, and the editor says so.
+- A light page or card colour is not accepted. Status colours, badges and charts are drawn for a dark page.
+- You are warned, but not stopped, when tabs and links would be green or orange, or titles red, because GoSlimStratum uses those colours for a state.
+- Status colours (red, green, amber), badges, action buttons, chart lines and each coin's own tab colour are the same in every theme, yours included.
+- A name can be up to 40 characters. Two of your themes cannot share a name, and a theme cannot take the name of one that comes with GoSlimStratum.
+
+**Deleting.** **Delete** removes a theme and its picture, which frees a place when you have five. Deleting the theme you are using puts the dashboard back on GoSlimStratum's own colours and the Hash Drift animation; the confirmation says so first.
+
+**Where they are kept.** In the `user-themes` folder next to `config.json`, one folder for each theme. A backup of the config directory includes them. Without a license GoSlimStratum shows its own colours and leaves your themes where they are, so they are back when the license is.
+
+**Going back to an earlier version** with one of your themes chosen shows the plain background and GoSlimStratum's own colours. The themes stay in their folder and are back when you upgrade again.
 
 ---
 

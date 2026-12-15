@@ -13,6 +13,7 @@
     }
   ],
   "settings": {
+    "background": "image-hex",
     "docker_timeout": 30,
     "logging": {
       "compress": false,

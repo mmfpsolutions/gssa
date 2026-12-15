@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Most of them are not faults: they are a setting, a node that is still starting, or a figure that means something other than it seems.
 
-*Current for GoSlimStratum 6.0.0.*
+*Current for GoSlimStratum 7.0.0.*
 
 See also the [Coin Configuration Guide](gss-coin-config-guide.md), the [Global Configuration Guide](gss-global-config-guide.md) and the [Hash Hopper Guide](gss-hash-hopper-guide.md).
 
@@ -214,7 +214,7 @@ By design. A rig stays connected to the hopper port while it is moved, so there 
 | Any field on a coin's Configuration page, the stratum port included | After **Stop**, then **Unload**, then **Load & Start** on that coin's Pool Lifecycle card. **Restart** alone does not apply it: Restart brings the pool back with the configuration it was loaded with |
 | Coin Alerts thresholds | On save |
 | Notifications page | On save |
-| Animated Background, Default Pool, Show Coin Price and Value | On save |
+| Background (a theme or an animation), Default Pool, Show Coin Price and Value | On save. A theme shows on the next page you open |
 | Log levels on the Log Stream page | On save |
 | Log levels and most other fields on the Global Config page | After a GoSlimStratum restart |
 | Hash Hopper config | On save (a change to its port, chains or stratum settings restarts the hopper port only) |
@@ -223,6 +223,16 @@ By design. A rig stays connected to the hopper port while it is moved, so there 
 ### The dashboard doesn't open on my Default Pool
 
 The chosen pool isn't loaded, so the automatic choice is used until it is. Your choice is kept. If the pool was removed, the setting goes back to Automatic.
+
+### A theme I chose doesn't show, or my own theme is gone (v7.0.0+)
+
+A theme is chosen under Global Config, Web Server Settings, **Background**. It shows on the next page you open, so reload the page you are on.
+
+- **GoSlimStratum's own colours, and no picture or animation:** the saved background is a theme this install cannot show. The Background list says which: **Theme not in this version** (a theme from another version), or **Your theme (not available)** (one of your own that was deleted, or one that the license no longer covers). Your own themes need a license; they are kept in the `user-themes` folder and are back when the license is. Choose another background, or leave it.
+- **My picture was refused:** choose a JPEG, PNG or WebP. A file that is not a picture, or one your browser cannot open, is refused. Very large photos are made smaller by the browser first.
+- **"The background and card colours must be dark":** themes are dark themes. Use **Back to worked-out values** under Advanced, or pick a darker Page and Cards colour.
+- **Text is hard to read over my picture:** raise **Dimming** for that theme on the Your Themes page.
+- **After going back to a version before 7.0.0** a chosen theme shows the plain background; choose an animation again under Animated Background.
 
 ### Coin price and value don't show
 

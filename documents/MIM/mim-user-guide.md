@@ -2,7 +2,7 @@
 
 What MIM (Mining Infrastructure Manager) does, page by page, and how to install and look after products with it.
 
-*Current for MIM 3.7.2.*
+*Current for MIM 4.0.0.*
 
 See also the [Configuration Guide](mim-config-guide.md) (every setting) and the [Troubleshooting Guide](mim-troubleshooting-guide.md).
 
@@ -38,7 +38,7 @@ MIM is a web dashboard for the servers that run your mining stack. From one page
 | Refresh (circular arrow) | Reloads the page |
 | Notifications (bell) | Where alerts go |
 | Monitoring (pulse) | Status of watched hosts, their OS updates and their reboots |
-| Config (gear) | Servers, settings, logging, Host Monitoring |
+| Config (gear) | Servers, settings, the theme (**Background**), logging, Host Monitoring |
 
 The header buttons show icons only (v3.6.1+). Hover over one to see its name.
 
@@ -254,6 +254,33 @@ Which hosts are watched, and how, is set on the Config page under **Host Monitor
 The **Notifications** page (bell icon) sets up where alerts go: email, Telegram, and any number of webhooks (Discord, or JSON for your own receiver), and which events go to which. Each channel has a **Send Test** button that works before you save.
 
 Events MIM can send: host down, host back up, host rebooted, OS updates available, MIM started, MIM shutting down. See the [Configuration Guide](mim-config-guide.md#notifications-notificationsjson) for every setting.
+
+---
+
+## Themes (v4.0.0+)
+
+A theme is a picture behind MIM's pages with its own colours: the page title, the tabs, links, card titles, card borders and text all take the theme's colours, on every page. Six come with MIM, for everyone, with or without a license: **Violet Nebula**, **Northern Lights**, **Ember Silk**, **Hashgrid**, **Spiral Galaxy** and **Cosmic Cloud**.
+
+To choose one: open the **Config** page (gear icon), pick it under **General Settings > Background**, and click **Save Settings**. It shows on the next page you open. **None** is MIM's own look.
+
+- **Status colours do not change with a theme.** Red, green and amber mean what they always did. Badges, action buttons and chart lines also look the same in every theme, and the terminal keeps its own colours.
+- **A new install starts on Hashgrid.** An install upgraded from an earlier version keeps MIM's own look until you choose a theme.
+
+---
+
+## Your Themes (licensed, v4.0.0+)
+
+The **Your Themes** page is where you make themes of your own: your picture behind the pages and your colours on every page. Open it from the link under the Background field on the Config page. You can keep up to five, beside the six that come with MIM.
+
+1. Click **+ Add Theme** and give the theme a name.
+2. Optionally choose a picture (a JPEG, PNG or WebP; dark pictures work best). **Colours from the picture** fills in the three colours for you. **Dimming** sets how much the picture is darkened, and **Keep in view** sets which part of it stays in view on a narrow screen.
+3. Pick the three colours: **Main**, **Second** and **Third**. MIM works out the page, card and text colours from them; **Advanced** shows those and lets you change any of them.
+4. Look at the page. It is the preview: while you edit, it takes your colours and your picture. Nothing is saved yet.
+5. Click **Add Theme** to save it, or **Cancel** to put the page back as it was.
+
+A saved theme is not in use until you click **Use** in the list, or pick it under **Background** on the Config page. **Edit** changes a theme, and **Delete** removes it and its picture. Deleting the theme you are using puts the pages back on MIM's own colours; the confirmation says so first.
+
+Your own themes are dark themes: MIM lightens text that would be too faint, and does not accept a light page or card colour. Limits, what MIM checks and where the themes are kept are in the [Configuration Guide](mim-config-guide.md#your-themes-v400).
 
 ---
 

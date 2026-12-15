@@ -2,7 +2,7 @@
 
 Complete reference for configuring coins in your mining pool.
 
-*Current for GoSlimStratum 6.0.0.* See also the [Global Configuration Guide](gss-global-config-guide.md), the [Hash Hopper Guide](gss-hash-hopper-guide.md) and the [Troubleshooting Guide](gss-troubleshooting-guide.md).
+*Current for GoSlimStratum 7.0.0.* See also the [Global Configuration Guide](gss-global-config-guide.md), the [Hash Hopper Guide](gss-hash-hopper-guide.md) and the [Troubleshooting Guide](gss-troubleshooting-guide.md).
 
 ---
 
