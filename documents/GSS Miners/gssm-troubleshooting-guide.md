@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Many of them are not faults: they are a setting, a device that cannot report something, or a figure that means something other than it seems.
 
-*Current for GSS Miners 5.2.1.*
+*Current for GSS Miners 6.0.0.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Miner Control Guide](gssm-miner-control-guide.md) and the [Notifications Guide](gssm-notifications-guide.md).
 

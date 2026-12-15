@@ -2,7 +2,7 @@
 
 How GSSM changes what a miner is doing: restart, device settings, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature.
 
-*Current for GSS Miners 5.2.1.*
+*Current for GSS Miners 6.0.0.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 

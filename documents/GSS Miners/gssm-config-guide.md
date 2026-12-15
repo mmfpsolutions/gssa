@@ -2,7 +2,7 @@
 
 Complete reference for the `config.json` configuration file used by GSS Miners.
 
-*Current for GSS Miners 5.2.1.*
+*Current for GSS Miners 6.0.0.*
 
 See also the [Miner Control Guide](gssm-miner-control-guide.md) (Standby, Schedules, Triggers, Auto Fan Control, Target Temperature), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 
@@ -23,6 +23,7 @@ With the MMFP installer the folder is `/data/gssm/config` on the server (`/app/c
 | `config.json` | Everything in this guide: miners, pools, nodes, thresholds, the Coin Map, Historicals. |
 | `notifications.json` | Alert channels and events. See the [Notifications Guide](gssm-notifications-guide.md). |
 | `coin-icons/` | Logos you upload for your own coins. Created on the first upload. |
+| `user-themes/` | Themes you make yourself (v6.0.0+): one folder for each, holding its colours and its picture. Created with the first theme. See [Your Themes](#your-themes). |
 
 GSSM also keeps its own sign-in and license files in this folder. They are managed by GSSM and are not edited by hand.
 
@@ -53,7 +54,7 @@ With no `config.json`, GSSM writes a baseline file, opens the Configuration page
     "disableAuthentication": false,
     "disableSettings": false,
     "disableConfigurations": false,
-    "animatedBackground": "nonce-hunt",
+    "animatedBackground": "image-hex",
     "goslimstratumPoolsEnabled": true,
     "litecoinpoolPoolsEnabled": false,
     "cryptNodesEnabled": true,
@@ -85,7 +86,7 @@ A complete example is in [config.example.json](../examples/GSS%20Miners/config.e
 | `disableAuthentication` | `true` on a new install | When `true`, the dashboard has no sign-in. Signing in needs the dashboard to be served over HTTPS, because the browser only does its part of the sign-in on a secure connection. On plain HTTP, leave this `true` and keep GSSM on a network you trust. |
 | `disableSettings` | `false` | When `true`, nothing can be changed on a miner from the web UI: no restart, no device settings, no Standby or Wake, no fan control, no target temperature, and schedules and triggers cannot be edited. Ones that are already set up keep running. |
 | `disableConfigurations` | `false` | When `true`, the configuration pages are read-only. |
-| `animatedBackground` | `"nonce-hunt"` | The moving background behind the dashboard: `none`, `hash-drift`, `node-mesh`, `share-pulse` or `nonce-hunt`. Applies on the next page load. |
+| `animatedBackground` | `"image-hex"` on a new install (v6.0.0+) | The background behind the dashboard, shown as **Background** on the Configuration page. A new install starts on the Hashgrid theme. When the field is missing, as on an install from before v6.0.0 that never chose one, GSS Miners shows `nonce-hunt`, so an upgrade does not change the look. An animation (`hash-drift`, `node-mesh`, `share-pulse`, `nonce-hunt`), a theme (v6.0.0+: `image-nebula`, `image-aurora`, `image-flow`, `image-hex`, `image-galaxy`, `image-cosmic`), one of your own themes (`image-user-<id>`, set by the page; see [Your Themes](#your-themes)), or `none`. It is one or the other, never both. A theme is a picture with its own colours for titles, tabs, links, card borders and text; status colours, badges and action buttons are the same in every theme. Applies on the next page load. |
 | `goslimstratumPoolsEnabled` | `false` | Turns GoSlimStratum pool monitoring on. Adding a pool from the web UI turns it on for you. |
 | `litecoinpoolPoolsEnabled` | `false` | Turns litecoinpool.org monitoring on. |
 | `cryptNodesEnabled` | `false` | Turns node monitoring on. Adding a node from the web UI turns it on for you. |
@@ -365,6 +366,49 @@ A pool mapping fixes any of these.
 
 ---
 
+## Your Themes
+
+*v6.0.0+. Pro and Enterprise. Its own page, **Your Themes**, opened from the Configuration page.*
+
+A theme of your own is your picture behind the dashboard and your colours on every page, including sign-in. You can keep up to five, beside the six themes that come with GSSM. Everything is done on the Your Themes page; there is nothing to edit by hand.
+
+**Making one.** Choose **+ Add Theme**, give it a name and pick three colours. A picture is optional: without one the theme is colours only. While you edit, the page itself is the preview, and nothing is saved until you choose **Add Theme** or **Save**.
+
+| Colour | What it colours |
+|---|---|
+| Main | The dashboard title, card borders, tabs and links |
+| Second | Section titles, and the end of the dashboard title's colour fade |
+| Third | Section titles |
+
+GSSM works out the page, card and text colours from the main colour. **Advanced** shows them and lets you set any of them yourself.
+
+**Using one.** A saved theme is not in use until you choose **Use** in the list, or pick it under **Configuration > Application Settings > Background**, where your themes are listed under **Your themes**. It shows on the next page you open.
+
+**The picture.**
+
+- A JPEG, PNG or WebP. Dark pictures work best.
+- The limits are 2560 pixels a side and 2 MB. Your browser makes a larger photo fit before it is sent, and GSSM keeps its own copy as a JPEG, without the photo's location data.
+- **Colours from the picture** fills in the three colours from the picture.
+- **Dimming** (10% to 80%, default 30%) is how much the picture is darkened so text stays readable.
+- **Keep in view** is the part of the picture that stays in view when a narrow screen crops it.
+
+> **The sign-in page shows the theme too.** Anyone who can open your sign-in page can see the picture, so pick one you are happy to show there.
+
+**What GSSM checks.**
+
+- Text that would be too faint on a card is lightened for you, and the editor says so.
+- A light page or card colour is not accepted. Status colours, badges and charts are drawn for a dark page.
+- You are warned, but not stopped, when tabs and links would be green or orange, or device names red, because GSSM uses those colours for a device's state.
+- Status colours (red, green, amber), badges, action buttons and chart lines are the same in every theme, yours included.
+
+**Deleting.** **Delete** removes a theme and its picture, which frees a place when you have five. Deleting the theme you are using puts the dashboard back on GSSM's own colours and the Nonce Hunt animation; the confirmation says so first.
+
+**Where they are kept.** In the `user-themes` folder next to `config.json`, one folder for each theme. A backup of the config folder includes them. Without a Pro or Enterprise license GSSM shows its own colours and leaves your themes where they are.
+
+**Going back to an earlier version** with one of your themes chosen shows the plain background and GSSM's own colours. The themes stay in their folder and are back when you upgrade again.
+
+---
+
 ## Thresholds
 
 Thresholds decide when a value on a miner card turns amber (warning) or red (critical). Each device family has its own set, edited under **Thresholds** on the Configuration page.
@@ -503,7 +547,7 @@ Logging changes need a restart. The **Logs** page (linked in the footer) shows t
 | `ratePerKWh` | What one kWh costs you. Leave it out, or `0`, and no cost is shown anywhere. |
 | `currency` | A label for the figure, such as `USD` or `CAD`. GSSM does not convert currencies. |
 
-With a rate set, the **Fleet** page shows an estimated running cost for the fleet and for each miner. It is an estimate from what the miners are drawing right now, not a bill. A miner that does not report its power draw (NerdMiner) is listed as "not reported" and left out of the total. For recorded energy use over time, see `trackPowerConsumption` under [Historicals](#historicals).
+With a rate set, the **Fleet** page shows an estimated running cost for the fleet and for each miner. On a phone the fleet figure is left out to keep the summary short (v6.0.0+); the cost by miner is still shown. It is an estimate from what the miners are drawing right now, not a bill. A miner that does not report its power draw (NerdMiner) is listed as "not reported" and left out of the total. For recorded energy use over time, see `trackPowerConsumption` under [Historicals](#historicals).
 
 ---
 
@@ -667,7 +711,7 @@ It is the same GSS Miners either way. It shows live data, so the phone still has
 
 ## Licensing
 
-GSSM monitors miners, pools and nodes on every license. Notifications, Historicals, Standby and Wake, Schedules, Triggers, Auto Fan Control and Target Temperature need a Pro or Enterprise license. Tiers and prices: https://www.mmfpsolutions.io/pricing.html
+GSSM monitors miners, pools and nodes on every license. Notifications, Historicals, Standby and Wake, Schedules, Triggers, Auto Fan Control, Target Temperature and themes of your own need a Pro or Enterprise license. The six themes that come with GSSM are on every license. Tiers and prices: https://www.mmfpsolutions.io/pricing.html
 
 A license key is pasted into the **License** page (opened from the Version page, which is linked in the footer). Restart GSSM after installing one.
 
