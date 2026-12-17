@@ -2,7 +2,7 @@
 
 What MIM (Mining Infrastructure Manager) does, page by page, and how to install and look after products with it.
 
-*Current for MIM 4.0.0.*
+*Current for MIM 4.0.1.*
 
 See also the [Configuration Guide](mim-config-guide.md) (every setting) and the [Troubleshooting Guide](mim-troubleshooting-guide.md).
 
@@ -54,13 +54,15 @@ From v3.7.1 a badge at the right of the header shows your license tier: **Free T
 | Logs | A live view of MIM's own log. Needs file logging turned on (Config page, Logging). |
 | Health | How the MIM application itself is doing: uptime, memory, garbage collection (v3.3.7+) |
 
+**Wide tables on a phone or tablet (v4.0.1+).** Swipe a table sideways to see the rest of its columns. The first column, the name, stays in view. Long container names and volume paths are shortened there; a desktop shows them in full.
+
 **MIM does not refresh pages in the background.** A page reads its data when you open it and when you press Refresh. The exception is the Monitoring page, which updates itself every 10 seconds.
 
 ---
 
 ## Containers
 
-Every Docker container on the selected server, whether MIM installed it or not.
+Every Docker container on the selected server, whether MIM installed it or not: its image, status, CPU and memory. From v4.0.1 the buttons are beside the name. On a phone they show icons only: start or stop, restart, logs, inspect.
 
 - **Start, Stop, Restart** a container. Each asks you to confirm.
 - **Logs:** the container's log.
@@ -74,8 +76,8 @@ Every Docker container on the selected server, whether MIM installed it or not.
 A quick look at the machine itself.
 
 - **System Resources:** CPU load, memory and swap.
-- **Storage:** one row per drive with a usage dial. The used figure turns amber, then red, as a drive fills.
-- **Sensors (v3.2.3+):** temperatures, voltages, fan speeds, fan duty, power and clock speeds, grouped by chip. MIM shows whatever `lm-sensors` reports on that server, so how much you see depends on the server. Install `lm-sensors` and run `sudo sensors-detect` once to get the most out of it. This is read-only: MIM does not control fans.
+- **Storage:** one row per volume with a usage dial, and how much is used, free (v4.0.1+) and in total. The used figure turns amber, then red, as a drive fills.
+- **Sensors (v3.2.3+):** temperatures, voltages, fan speeds, fan duty, power and clock speeds, grouped by chip, with the high and critical limits of a temperature that reports them. MIM shows whatever `lm-sensors` reports on that server, so how much you see depends on the server. Install `lm-sensors` and run `sudo sensors-detect` once to get the most out of it. This is read-only: MIM does not control fans.
 
 Buttons at the top:
 
@@ -83,8 +85,8 @@ Buttons at the top:
 |-----|-----|
 | **Terminal** | A command line on the server, in the browser |
 | **Updates** | The server's OS updates (see below) |
-| **Reboot** | Restarts the server, after you confirm |
-| **Shutdown** | Powers the server off, after you confirm |
+| **Restart** | Restarts the server, after you confirm |
+| **Power Off** | Powers the server off, after you confirm |
 
 ---
 
@@ -108,6 +110,8 @@ Install and manage software on the selected server. Products are grouped:
 | **Other** | Services you have added to the server's `docker-compose.yml` yourself that are not in MIM's catalog |
 
 Each installed product shows the version it is actually running, read from the container.
+
+**On a phone (v4.0.1+)** each section is a table. The version is under the product's name and its buttons are beside it, as icons. Swipe sideways for the algorithm, timezone, description and documentation link.
 
 **Compose file check (v3.7.1+).** Every time the page opens, MIM asks Docker on that server whether it can read the server's `docker-compose.yml`. If it cannot, a red banner at the top says "This server's compose file has an error" and shows Docker's message. Until the file is fixed, Install, Update, Disable and Enable fail for every product on that server. See the Troubleshooting Guide.
 
@@ -204,7 +208,7 @@ Open a server's **Server** tab and click **Updates**. This uses `apt`, so it is 
    - **⚠ risky:** kernel and Docker packages. Upgrading a kernel needs a reboot to take effect; upgrading Docker restarts the containers on that server. Hover the badge to see why.
 3. Tick what you want. The quick choices are **All safe** (everything except risky, the default), **Security only**, **All including risky** and **Clear**.
 4. **Apply Selected** upgrades exactly those packages and shows progress for each. Choosing a risky package asks you to confirm first.
-5. If a reboot is needed afterwards, a red banner says so and lists the packages. MIM never reboots by itself: use **Reboot** on the Server tab.
+5. If a reboot is needed afterwards, a red banner says so and lists the packages. MIM never reboots by itself: use **Restart** on the Server tab.
 
 > **Upgrading Docker on the server MIM runs on stops MIM itself** part-way through, which can leave the upgrade half-finished. That is why Docker packages are unticked by default. Upgrade Docker on the MIM host from a terminal session instead.
 

@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Many of them are not faults: they are a setting, a design choice, or something fixed in a later release.
 
-*Current for MIM 4.0.0.*
+*Current for MIM 4.0.1.*
 
 See also the [User Guide](mim-user-guide.md) and the [Configuration Guide](mim-config-guide.md).
 
@@ -269,7 +269,7 @@ To avoid it, leave Docker packages unticked on the MIM host (they are unticked b
 
 ### A red banner says a reboot is required
 
-One of the upgraded packages, usually a kernel, takes effect only after a reboot. MIM never reboots by itself. Use **Reboot** on the Server tab when it suits you.
+One of the upgraded packages, usually a kernel, takes effect only after a reboot. MIM never reboots by itself. Use **Restart** on the Server tab when it suits you.
 
 ### Why are some updates unticked?
 
@@ -454,6 +454,18 @@ MIM reads the `user-themes` folder when it starts. Restart MIM after restoring o
 ---
 
 ## Display
+
+### A container's name or a volume's path is cut short
+
+On a phone or a tablet, from v4.0.1, a name on the Containers page is shortened to 14 characters, ending in "…", and a long volume path on the Server page is cut from the front, starting with "…". Only the display is shortened. Open MIM on a desktop to see it in full; for a container, **Inspect** shows the whole name too.
+
+### I can't see all of a table's columns on my phone
+
+Swipe the table sideways. From v4.0.1 the name stays in view while the other columns move.
+
+### Text runs together on the Inspect page on a phone (before v4.0.1)
+
+Long label names ran over their values. Fixed in 4.0.1. Update MIM.
 
 ### Charts or the terminal are blank
 

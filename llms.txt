@@ -44,6 +44,6 @@ GSSUC has no latest.json. The version a user runs is at the bottom of every GSSU
 ## Release notes
 
 - [GoSlimStratum release notes](https://get.mmfpsolutions.io/release%20notes/GoSlimStratum/Release%20Notes.md): The current series (7.x), newest first: what changed, what to do when upgrading, and things to know. Earlier series (6.x, 5.x, 4.x, 3.x) are linked from the GoSlimStratum llms.txt.
-- [GSS Miners release notes](https://get.mmfpsolutions.io/release%20notes/GSSM/Release%20Notes.md): The current series (6.x), newest first. Earlier series (5.x,4.x, 3.x, 2.x, 1.x) are linked from the GSS Miners llms.txt.
+- [GSS Miners release notes](https://get.mmfpsolutions.io/release%20notes/GSSM/Release%20Notes.md): The current series (6.x), newest first. Earlier series (5.x, 4.x, 3.x, 2.x, 1.x) are linked from the GSS Miners llms.txt.
 - [MIM release notes](https://get.mmfpsolutions.io/release%20notes/MIM/Release%20Notes.md): The current series (4.x), newest first: what changed in each release and things to know. The earlier series (3.x) is linked from the MIM llms.txt.
 - [GSSUC release notes](https://get.mmfpsolutions.io/release%20notes/GSSUC/Release%20Notes.md): The 2.x series, newest first. Release notes begin with 2.0.0.

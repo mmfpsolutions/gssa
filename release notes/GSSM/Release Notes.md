@@ -1,6 +1,26 @@
 # GSSM Release Notes
 ## v6.x Series
 
+## v6.0.1
+
+**GSSM is easier to use on a phone.**
+
+> **No operator action required on upgrade.** If you use GSSM's sign-in, we recommend updating.
+
+### Improved
+
+- **Configuration tables on a phone.** The Miners, Pools and Nodes tables on the Configuration page now show everything on a phone. The order and name stay in view, the buttons come next, and you swipe for the rest: status, address, port, type and coin. The Coin Map tables work the same way. On a desktop, the buttons now come straight after the name there too.
+
+- **Detail pages on a phone.** On the miner, pool and node detail pages, the first column of each table stays in view while you swipe, and a table keeps its place when the page refreshes. Long values no longer push the page sideways, and hashrates and balances fit their cards.
+
+- **Historicals, Fleet View and Logs on a phone.** The tables on these pages work the same way: the miner, the time or the file name stays in view while you swipe. Fleet View shows the monthly cost on a phone again, and each log file's Download button sits next to its name.
+
+- **Node and pool cards on a phone.** A closed card is now one row, like the miner cards, so more of them fit on the screen. Bulk Restart also shows each miner's type and uptime on a phone.
+
+- **Charts on a phone.** The Statistics Chart and the Historicals charts are easier to read: thinner lines, shorter labels, and more room for the chart itself.
+
+- **Sign-in.** Tightened for installs that have sign-in turned on. Nothing changes in how you sign in or use GSSM, and nothing changes if you run with sign-in off.
+
 ## v6.0.0
 
 **Themes for the dashboard, including themes of your own, and a tighter Miners page on phones.**

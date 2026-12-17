@@ -2,7 +2,7 @@
 
 Complete reference for the global configuration settings in GoSlimStratum (GSS).
 
-*Current for GoSlimStratum 7.0.0.*
+*Current for GoSlimStratum 7.0.1.*
 
 ---
 

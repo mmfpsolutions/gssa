@@ -1,6 +1,48 @@
 # MIM Release Notes
 ## v4.x Series
 
+## v4.0.1
+
+**Easier on a phone.** Every page of MIM now fits a phone's screen: wide tables keep their first
+column in view while you swipe, buttons come first, and text wraps far less. A few things are tidier
+on a desktop too.
+
+> **No operator action required on upgrade.** There are no configuration changes.
+
+### On a phone
+
+- **Names stay in view.** Swipe a wide table sideways and its first column stays put, so you always
+  know which row you are reading. Tablets do this too.
+- **Containers** is a table, one line to a container, instead of a stack of cards. Start, Stop,
+  Restart, Logs and Inspect come straight after the name. A long name is shortened to 14 characters.
+- **Products** is a table for each section, about half as long to scroll. The version is under the
+  name and the buttons are beside it. Swipe for the algorithm, timezone, description and
+  documentation link.
+- **Monitoring:** the host stays in view and values stay on one line. A table you have swiped stays
+  where you left it when the page refreshes.
+- **Configuration:** the Servers and Hosts to watch tables keep the name in view.
+- **Inspect:** a container's details are one column. Long names no longer run over their values.
+- **OS updates:** the tick box and the package stay in view, and versions stay on one line.
+- **Less wrapping everywhere else,** with less empty space at the sides of the cards.
+
+### On every screen
+
+- **Storage is a table,** with the same usage dial. It now shows the **free** space on each volume as
+  well as used and total.
+- **Sensors is a table,** with the high and critical limits in columns of their own.
+- **Buttons come straight after the name** in three more places: the Containers table, Servers on the
+  Configuration page (Edit and Delete), and Log Files on the Logs page (Download).
+- **SSH Availability on the Monitoring page starts with the host,** then its status, like the other
+  two tables there.
+- **Log lines break between words,** not in the middle of one.
+
+### Good to know
+
+- **Shortened names are only shortened on the screen.** A desktop shows a container's whole name, and
+  the Start, Stop and Restart confirmations always name it in full.
+- **A long volume path is cut from the front** on a phone or a tablet, because its end is what tells
+  volumes apart: `/mnt/storage/backups/digibyte` shows as `…/digibyte`.
+
 ## v4.0.0
 
 **Themes for MIM, including themes of your own.** A theme is a picture behind MIM's pages with its

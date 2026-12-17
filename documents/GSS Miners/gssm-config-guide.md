@@ -2,7 +2,7 @@
 
 Complete reference for the `config.json` configuration file used by GSS Miners.
 
-*Current for GSS Miners 6.0.0.*
+*Current for GSS Miners 6.0.1.*
 
 See also the [Miner Control Guide](gssm-miner-control-guide.md) (Standby, Schedules, Triggers, Auto Fan Control, Target Temperature), the [Notifications Guide](gssm-notifications-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 

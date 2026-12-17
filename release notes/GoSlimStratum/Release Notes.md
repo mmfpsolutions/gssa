@@ -5,6 +5,59 @@ Earlier releases: [v6.x](release_notes-6.x.md), [v5.x](release_notes-5.x.md), [v
 
 ---
 
+## v7.0.1 — Easier on a phone
+
+**The web UI fits a phone's screen better,** with less wrapping, less scrolling and charts you can
+read. A few things are tidier on a desktop too.
+
+### 📱 On a phone
+
+- **Coin dashboard:** the summary cards sit two to a row instead of one.
+- **Names stay in view.** Swipe a wide table sideways and its first column stays put, so you always
+  know which row you are reading: the worker on a coin dashboard's Miners card; the chain, rig and
+  profile on the Hash Hopper page; the block height in Block History (the coin and the height on the
+  Hash Hopper's); the block, transaction or time on the Earnings page; and the measurement in
+  Diagnostics, where it is now the first column. Tablets do this too.
+- **Global Configuration:** Configured Coins is one line to a coin, with the badge and the coin staying
+  in view, so there is far less scrolling.
+- **Earnings:** the totals at the top have a row each, so large numbers fit.
+- **Charts are easier to read,** with more room for the graph, shorter labels and no dots over the
+  lines. Tap a chart to see the values.
+- **Configuration and Diagnostics pages:** the buttons at the top have room, on two rows.
+- **Less wrapping:** card titles stay on one line, with their buttons underneath, on the coin
+  dashboard, Block History, miner details, Network and Earnings pages. The Hash Hopper's Switch
+  rules card is tidier too.
+
+### 🐇 Hash Hopper
+
+- **Active, Inactive and All.** The Miners card has the same buttons as a coin dashboard's, with how
+  many rigs there are of each. Your browser remembers the choice.
+- **The Chains table and the Switch Log are easier to read,** on a desktop too. Costs, heights and
+  times stay on one line, and each switch in the log is a single line.
+
+### 📦 Block History
+
+- **Height is the first column,** with the date and time after it. On the Hash Hopper's Block
+  History the order is coin, height, then date and time.
+
+### 🔧 Fixed
+
+- **Earnings:** worker names in Completed Payments and Pending Payments are now always shown as
+  plain text, whatever a miner sends as its name.
+- **Global Configuration:** **Run Cleanup Now** collapses with the Metrics / Database Settings section
+  it belongs to.
+
+### Good to know
+
+- **The Hash Hopper's Miners card now starts on Active.** A rig that has left the hopper port is
+  still there: choose **Inactive** or **All** to see it.
+
+### Upgrading
+
+Nothing to do. There are no configuration or database changes.
+
+---
+
 ## v7.0.0 — Themes
 
 **Themes for the web UI, including themes of your own.** A theme is a picture behind the dashboard

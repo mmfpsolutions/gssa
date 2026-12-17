@@ -2,7 +2,7 @@
 
 Reference for every setting in MIM (Mining Infrastructure Manager): the servers it manages, its global settings, themes, Host Monitoring and notifications.
 
-*Current for MIM 4.0.0.*
+*Current for MIM 4.0.1.*
 
 See also the [User Guide](mim-user-guide.md) (what each page does, installing products) and the [Troubleshooting Guide](mim-troubleshooting-guide.md).
 
@@ -440,7 +440,7 @@ How the check behaves:
 
 | Kind | Meaning |
 |-----|-----|
-| **Clean** | The system logged a normal shutdown: someone or something asked for the reboot (a maintenance reboot, the Reboot button, an update). |
+| **Clean** | The system logged a normal shutdown: someone or something asked for the reboot (a maintenance reboot, the Restart button on the Server page, an update). |
 | **Unplanned** | The previous boot's journal has no shutdown in it: a hang, a watchdog reset, a power cut, or a forced reboot. |
 | **Unknown** | MIM could not read the journal, so it does not guess. The alert gives the reason, usually `sudo failed` (see "What the SSH User Needs"). The reboot is still reported. |
 

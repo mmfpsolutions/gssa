@@ -2,7 +2,7 @@
 
 Symptoms, what they mean, and what to do. Most of them are not faults: they are a setting, a node that is still starting, or a figure that means something other than it seems.
 
-*Current for GoSlimStratum 7.0.0.*
+*Current for GoSlimStratum 7.0.1.*
 
 See also the [Coin Configuration Guide](gss-coin-config-guide.md), the [Global Configuration Guide](gss-global-config-guide.md) and the [Hash Hopper Guide](gss-hash-hopper-guide.md).
 

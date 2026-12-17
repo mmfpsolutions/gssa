@@ -2,7 +2,7 @@
 
 Complete reference for the `notifications.json` configuration file used by GSS Miners.
 
-*Current for GSS Miners 6.0.0.*
+*Current for GSS Miners 6.0.1.*
 
 See also the [Configuration Guide](gssm-config-guide.md), the [Miner Control Guide](gssm-miner-control-guide.md) and the [Troubleshooting Guide](gssm-troubleshooting-guide.md).
 

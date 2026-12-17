@@ -2,7 +2,7 @@
 
 What the Hash Hopper is, how to set it up, what every setting does, and what to expect when it runs.
 
-*Current for GoSlimStratum 7.0.0. The Hash Hopper is new in 6.0.0.*
+*Current for GoSlimStratum 7.0.1. The Hash Hopper is new in 6.0.0.*
 
 See also the [Coin Configuration Guide](gss-coin-config-guide.md), the [Global Configuration Guide](gss-global-config-guide.md) and the [Troubleshooting Guide](gss-troubleshooting-guide.md).
 
@@ -303,7 +303,7 @@ The **State** column shows:
 
 **Hopper Hashrate chart.** The hashrate of every rig on the hopper port together, whichever chain they are mining, over the last 100 minutes. It has a 5-minute and a 15-minute line, both worked out from the rigs' shares. A coin's own Pool Hashrate chart shows the hopper's rigs only while they are on that coin, so it rises and falls as they hop; this chart does not. It is shown while the hopper is moving hash.
 
-**Miners table.** Each rig, the chain it is on, its hashrate and difficulty. **Shares** is what the hopper port has accepted from the rig since it connected, on every chain. A rig that has left the hopper port stays in the table, under the connected ones, with a red badge, for as long as the hopper has share records for it. The red ✕ deletes that one rig's hopper records. A rig's name opens its **details page**: hashrate history, share submissions, difficulty adjustments, its best share on any chain and the blocks it has found on every chain.
+**Miners table.** Each rig, the chain it is on, its hashrate and difficulty. **Shares** is what the hopper port has accepted from the rig since it connected, on every chain. A rig that has left the hopper port stays in the table, under the connected ones, with a red badge, for as long as the hopper has share records for it. From 7.0.1 the card has **Active**, **Inactive** and **All** buttons, each with its number of rigs, and starts on Active: choose Inactive or All to see a rig that has left. Your browser remembers the choice. The red ✕ deletes that one rig's hopper records. A rig's name opens its **details page**: hashrate history, share submissions, difficulty adjustments, its best share on any chain and the blocks it has found on every chain.
 
 **Profiles table.** Under **Can mine**, each chain the profile has an address for. **Time and shares** is the time the profile's rigs have spent on that chain and the shares accepted there, counted since GoSlimStratum started.
 
